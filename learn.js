@@ -1,5 +1,6 @@
 // gnARly lessons: tap-to-play clips + interactive widgets tied to the compass-gait model (sim.js).
 import { defaultParams, withLegLength, findGait, swingPendulumPeriod, Runner, G } from './sim.js';
+import { mountWarminski } from './warminski.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -268,7 +269,7 @@ function wSlope(root) {
 
 // ---------- Lesson 4: dimensionless velocity ----------
 function wFroude(root) {
-  const presets = { you: [0.9, 2.0], bolt: [1.0, 12.4], ostrich: [1.2, 13.4], xti: null, fastrunner: [0.038, 4.47] };
+  const presets = { you: [0.9, 2.0], bolt: [1.0, 12.4], ostrich: [1.2, 13.4], resonantrunner: null, fastrunner: [0.038, 4.47] };
   let h = 0.9, v = 2.0;
   const hEl = bindRange('fr-h', (x) => (x * 100).toFixed(0) + ' cm', (x) => { h = x; upd(); });
   const vEl = bindRange('fr-v', (x) => x.toFixed(2) + ' m/s (' + (x * 2.237).toFixed(1) + ' mph)', (x) => { v = x; upd(); });
@@ -281,13 +282,13 @@ function wFroude(root) {
   }
   $$('[data-pre]', root).forEach((b) => b.addEventListener('click', () => {
     let pv = presets[b.dataset.pre];
-    if (b.dataset.pre === 'xti') { const g = findGait(defaultParams()); pv = [0.25, g.ok ? g.stepLength / g.period : 0.3]; }
+    if (b.dataset.pre === 'resonantrunner') { const g = findGait(defaultParams()); pv = [0.25, g.ok ? g.stepLength / g.period : 0.3]; }
     hEl.value = pv[0]; vEl.value = Math.min(+vEl.max, pv[1]); hEl.dispatchEvent(new Event('input')); vEl.dispatchEvent(new Event('input'));
   }));
   upd();
 }
 
-// ---------- Lesson 5: scale your XTI print ----------
+// ---------- Lesson 6: scale your ResonantRunner print ----------
 function wBuild(root) {
   let runner = null, timer;
   gaitCanvas($('#bd-walk'), () => runner);
@@ -302,6 +303,6 @@ function wBuild(root) {
   bindRange('bd-g', (v) => v.toFixed(1) + '°', () => $('#bd-l').dispatchEvent(new Event('input')));
 }
 
-const W = { oscillator: wOscillator, rhythm: wRhythm, rimless: wRimless, slope: wSlope, froude: wFroude, build: wBuild };
+const W = { oscillator: wOscillator, rhythm: wRhythm, rimless: wRimless, slope: wSlope, froude: wFroude, build: wBuild, warminski: (el) => el._wm || (el._wm = mountWarminski(el)) };
 $$('[data-widget]').forEach((el) => { try { W[el.dataset.widget](el); } catch (e) { console.error(e); el.insertAdjacentHTML('beforeend', '<p class="status-bad">This interactive could not start on this device.</p>'); } });
 window.__gnarlyLearn = { ready: true };

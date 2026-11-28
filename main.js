@@ -199,7 +199,7 @@ async function loadLessons() {
   for (const L of data.lessons) {
     const c = document.createElement('div'); c.className = 'card';
     c.innerHTML = `<h3>${L.title}</h3><p class="muted">${L.minutes} min · ${L.objectives.join(' · ')}</p><p>${L.body}</p>${L.grad ? `<p class="grad"><b>Graduate exercise.</b> ${L.grad}</p>` : ''}
-      <p class="ph">${L.placeholder}</p>
+      ${L.curriculum ? `<p class="ph"><b>From the curriculum.</b> ${L.curriculum}</p>` : ''}
       <div class="quiz"><b>Check:</b> ${L.quiz.q}${L.quiz.options.map((o, i) => `<button data-i="${i}">${o}</button>`).join('')}</div>
       <p><button class="primary try">Try it in the Walker Lab →</button></p>`;
     c.querySelectorAll('.quiz button').forEach((b) => (b.onclick = () => { b.classList.add(+b.dataset.i === L.quiz.answer ? 'right' : 'wrong'); }));
@@ -283,4 +283,5 @@ resize();
 restart();
 initAR();
 loadLessons().then(() => { if (location.hash === '#lessons') showView('lessons'); });
+if (location.hash === '#throttle') showView('throttle');
 window.__chance = { THREE, scene, camera, get walker() { return walker; }, get params() { return params; }, get gait() { return gait; }, get runner() { return runner; } };

@@ -1,4 +1,4 @@
-// Procedural XTI-style walker + ramp, with an STL->GLB asset-swap hook.
+// Procedural ResonantRunner-style walker + ramp, with an STL->GLB asset-swap hook.
 // Colours follow the photos on the Cults3D listing: blue hip frame, red legs.
 import * as THREE from 'three';
 
@@ -27,7 +27,7 @@ function makeLeg(l, side) {
 }
 
 export function buildWalker(l = 0.25) {
-  const root = new THREE.Group(); root.name = 'xti_walker';
+  const root = new THREE.Group(); root.name = 'ResonantRunner';
   const hipAxle = new THREE.Group(); hipAxle.name = 'hip'; root.add(hipAxle);
   const half = l * 0.16; // lateral half-spacing of legs
   // pelvis "frame": a U-shaped box frame like the blue printed hip on the listing

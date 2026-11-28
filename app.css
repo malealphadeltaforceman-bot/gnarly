@@ -71,3 +71,18 @@ a.brand { color: inherit; text-decoration: none; }
   .phase canvas { height: 110px; }
 }
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Throttle (Warminski oscillator) view */
+#view-throttle { padding:16px; max-width:900px; margin:0 auto; }
+.wmk h2 { margin:4px 0 8px; font-size:20px; }
+.wmk .widget { background:#0b1430; border:1px solid #24356c; border-radius:18px; padding:12px; margin:12px 0; }
+.wmk canvas { width:100%; display:block; border-radius:12px; background:#070d22; touch-action: pan-y; }
+.wmk .ctl { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:2px 10px; margin:8px 0; font-size:14px; }
+.wmk .ctl input[type=range] { grid-column: 1 / -1; width:100%; accent-color:#ff5fb8; }
+.wmk .btnrow { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.wmk .btn { min-height:42px; padding:0 14px; border-radius:14px; font-weight:600; font-size:14px; color:#fff; background:#18224a; border:1px solid #2a3a72; cursor:pointer; font-family:inherit; }
+.wmk .btn.on { background:#ff5fb8; border-color:#ff5fb8; }
+.wmk .read { display:grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap:8px; margin-top:8px; }
+.wmk .read div { background:#101c3d; border-radius:12px; padding:8px 10px; font-size:12px; color:#9aa9cf; }
+.wmk .read b { display:block; font-size:18px; color:#fff; }
+.wmk .muted { color:var(--muted); }

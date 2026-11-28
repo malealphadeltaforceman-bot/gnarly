@@ -6,5 +6,5 @@
     "shank":  { "file": null, "color": "#d62828", "mirrorForLegB": false },
     "foot":   { "file": null, "color": "#d62828" }
   },
-  "fullModel": { "file": "gnarly_walker.glb", "comment": "Used by the 'View in your space' viewer (Scene Viewer / Quick Look). Replace with the converted full XTI assembly when available." }
+  "fullModel": { "file": "gnarly_walker.glb", "comment": "Used by the 'View in your space' viewer (Scene Viewer / Quick Look). Replace with the converted full ResonantRunner assembly when available." }
 }

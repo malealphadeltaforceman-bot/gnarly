@@ -6,7 +6,7 @@
 // swing foot = hip - l(sin th2, cos th2). Heel strike: th1 + th2 - 2*gamma crosses 0 upward with th1 > th2 (swing foot ahead reaches the slope).
 // Derivation of M, Coriolis and gravity terms is in docs/SCIENCE_MODEL.md.
 //
-// This is a teaching model, not a model of the real XTI walker (which has knees,
+// This is a teaching model, not a model of the real ResonantRunner (which has knees,
 // elastic cords and 3D rocking). See README "Model limits".
 
 export const G = 9.81;
@@ -14,7 +14,7 @@ export const G = 9.81;
 export function defaultParams() {
   return {
     gammaDeg: 3.0,  // ramp angle (deg)
-    l: 0.25,        // leg length (m) - tabletop scale; real XTI value TBD from David's STLs
+    l: 0.25,        // leg length (m) - tabletop scale; real ResonantRunner value TBD from David's STLs
     a: 0.125,       // foot -> leg center of mass (m)
     b: 0.125,       // hip -> leg center of mass (m)
     mh: 0.10,       // hip mass (kg)  (mass ratio mh/m = 2, Goswami's classic case)

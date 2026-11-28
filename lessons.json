@@ -1,73 +1,200 @@
 {
-  "version": "0.2-prototype",
+  "version": "0.3-prototype",
   "level": "Graduate. Pitched at the depth of UWF's EEE 6734 Bipedal Walking Robots elective. Later tracks will teach each level of education (undergraduate, high school, public) in its own language and depth, so everyone is welcome.",
-  "note": "DRAFT science copy for the UWF beta. Items marked [CURRICULUM] are placeholders for Johnny Corey Godowski and David Michael Patchanian Jr. to replace with their auto-resonance write-up.",
+  "note": "DRAFT graduate science copy for the UWF beta. Curriculum by David Patchanian (Chance Robotics, Mirai Productions LLC), drawing on the white-paper write-up \"The Running Leg as Warminski Pendulum Oscillator\" and on the FastRunner \"action lectures\" of Johnny Corey Godowski (Xobotix channel), the example curriculum mentor.",
   "lessons": [
     {
       "id": "L1",
       "title": "1. Passive dynamics as a hybrid system",
       "minutes": 30,
-      "objectives": ["Write the compass-gait walker as a hybrid dynamical system", "State the per-step energy balance"],
-      "body": "A passive dynamic walker has no actuators or controller. On a ramp of angle γ, the swing phase obeys M(q)q̈ + C(q,q̇)q̇ + G(q) = 0 with q = [θ_stance, θ_swing]. When the swing foot reaches the ground (guard surface θ1 + θ2 = 2γ), an instantaneous inelastic impact applies a reset map Δ: the legs swap roles, and angular momentum is conserved about the new contact point and about the hip for the trailing leg. On a steady gait, the potential energy released per step, m_total·g·(step length)·sin γ, equals the kinetic energy lost at heel strike (McGeer 1990; Collins, Ruina, Tedrake & Wisse, Science 2005). The XTI walker is the physical version: a hip frame, two legs with passive knee locks, and elastic cord.",
+      "objectives": [
+        "Write the compass-gait walker as a hybrid dynamical system",
+        "State the per-step energy balance"
+      ],
+      "body": "A passive dynamic walker has no actuators or controller. On a ramp of angle γ, the swing phase obeys M(q)q̈ + C(q,q̇)q̇ + G(q) = 0 with q = [θ_stance, θ_swing]. When the swing foot reaches the ground (guard surface θ1 + θ2 = 2γ), an instantaneous inelastic impact applies a reset map Δ: the legs swap roles, and angular momentum is conserved about the new contact point and about the hip for the trailing leg. On a steady gait, the potential energy released per step, m_total·g·(step length)·sin γ, equals the kinetic energy lost at heel strike (McGeer 1990; Collins, Ruina, Tedrake & Wisse, Science 2005). The ResonantRunner is the physical version: a hip frame, two legs with passive knee locks, and elastic cord.",
       "grad": "derive M(q) for point masses m_h (hip) and m (legs, at a from the foot and b from the hip), then check it against app/js/sim.js and docs/SCIENCE_MODEL.md. Show that energy is conserved during the swing phase (npm run test:sim checks this numerically).",
-      "tryIt": { "gammaDeg": 3, "legLength": 0.25, "massRatio": 2, "prompt": "Press Play. The same step repeats with no control input. Look for where energy is gained and where it is lost." },
-      "quiz": { "q": "On a steady passive gait, the potential energy released each step is...", "options": ["Stored in the legs indefinitely", "Dissipated mostly at heel strike", "Returned to the ramp"], "answer": 1 },
-      "placeholder": "[CURRICULUM] The XTI design story, photos and assembly video from David."
+      "tryIt": {
+        "gammaDeg": 3,
+        "legLength": 0.25,
+        "massRatio": 2,
+        "prompt": "Press Play. The same step repeats with no control input. Look for where energy is gained and where it is lost."
+      },
+      "quiz": {
+        "q": "On a steady passive gait, the potential energy released each step is...",
+        "options": [
+          "Stored in the legs indefinitely",
+          "Dissipated mostly at heel strike",
+          "Returned to the ramp"
+        ],
+        "answer": 1
+      },
+      "curriculum": "The ResonantRunner is a passive dynamic walker built by David Patchanian (Chance Robotics). The classroom model stands 12 inches (304.8 mm) from the soles to the top of the hip and is shown in AR on a 1 m, 3° ramp. Open it from the home page and compare its hip, legs, knee locks and toe pads with the compass-gait stand-in used by the Lab."
     },
     {
       "id": "L2",
       "title": "2. Periodic gaits, Poincaré maps and bifurcations",
       "minutes": 40,
-      "objectives": ["Find a periodic gait as a fixed point of the step-to-step map", "Judge orbital stability from the Floquet multipliers", "Identify the period-doubling route to chaos"],
+      "objectives": [
+        "Find a periodic gait as a fixed point of the step-to-step map",
+        "Judge orbital stability from the Floquet multipliers",
+        "Identify the period-doubling route to chaos"
+      ],
       "body": "Sample the state just after each heel strike to get the Poincaré (step-to-step) map x_{k+1} = P(x_k). A periodic gait is a fixed point x* = P(x*). The app finds it with Newton's method on P(x) − x and a finite-difference Jacobian J. The eigenvalues of J (the Floquet multipliers) decide orbital stability: the gait is stable when every |λ| < 1. For a = b and m_h/m = 2, the period-1 gait is stable up to about 4.4° in this model. At that point one multiplier crosses −1, the gait period-doubles into alternating long and short steps, and steeper slopes bring chaos and falls (Goswami, Thuilot & Espiau 1998 report about 4.3°).",
       "grad": "sweep γ from 1° to 6° in 0.1° steps, recording |λ|max, step length and step period. Plot the bifurcation onset and compare it with the literature. Discuss why a 3D walker needs additional, lateral stability (Kuo 1999).",
-      "tryIt": { "gammaDeg": 4.8, "legLength": 0.25, "massRatio": 2, "prompt": "Sweep the ramp from 1° to 6°. Note where |λ| passes 1 and what the steps look like beyond it." },
-      "quiz": { "q": "A Floquet multiplier of −1.2 implies...", "options": ["Monotone convergence to the gait", "Growing step-to-step alternation (period doubling)", "Resonance with the leg pendulum"], "answer": 1 },
-      "placeholder": "[CURRICULUM] A lab sheet comparing the real XTI on three ramp angles."
+      "tryIt": {
+        "gammaDeg": 4.8,
+        "legLength": 0.25,
+        "massRatio": 2,
+        "prompt": "Sweep the ramp from 1° to 6°. Note where |λ| passes 1 and what the steps look like beyond it."
+      },
+      "quiz": {
+        "q": "A Floquet multiplier of −1.2 implies...",
+        "options": [
+          "Monotone convergence to the gait",
+          "Growing step-to-step alternation (period doubling)",
+          "Resonance with the leg pendulum"
+        ],
+        "answer": 1
+      },
+      "curriculum": "Lab sheet: set the Lab to 2°, 3° and 4° in turn. For each angle record step time, step length and |λ|max, press Push and count the steps until the motion settles. Then run the 12-inch ResonantRunner on a ramp at the same three angles, film at 240 fps, and tabulate measured against predicted. Note where the period-1 gait stops being stable in the model (about 4.4°) and whether the real walker shows alternating long and short steps near it."
     },
     {
       "id": "L3",
       "title": "3. Natural dynamics and resonance of the swing leg",
       "minutes": 30,
-      "objectives": ["Predict step time from the swing-leg pendulum", "Apply dynamic similarity (Froude number)"],
+      "objectives": [
+        "Predict step time from the swing-leg pendulum",
+        "Apply dynamic similarity (Froude number)"
+      ],
       "body": "The swing leg is a pendulum hanging from the hip. For a point-mass leg its natural half-period is π√(b/g); for a real leg (compound pendulum) the full period is T = 2π√(I_hip / (m·g·d)). In the app, the passive step time lands within 3–4% of the pendulum half-period at every leg length: the gait runs at the leg's natural frequency, and step frequency scales as √(g/l). Animals of different sizes move in dynamically similar ways at equal Froude number Fr = v²/(g·l).",
-      "grad": "measure the XTI leg's hip moment of inertia with a swing test (time 20 small oscillations about the hip axle). Predict the step frequency, then check it against slow-motion video. Explain the residual difference.",
-      "tryIt": { "gammaDeg": 3, "legLength": 0.15, "massRatio": 2, "prompt": "Vary leg length from 10 to 40 cm. Resonance match stays near 100% while frequency scales as √(g/l)." },
-      "quiz": { "q": "Making the legs 4× longer changes the step frequency by a factor of...", "options": ["2", "0.5", "0.25"], "answer": 1 },
-      "placeholder": "[CURRICULUM] Insert David's resonance science document (pending)."
+      "grad": "measure the ResonantRunner leg's hip moment of inertia with a swing test (time 20 small oscillations about the hip axle). Predict the step frequency, then check it against slow-motion video. Explain the residual difference.",
+      "tryIt": {
+        "gammaDeg": 3,
+        "legLength": 0.15,
+        "massRatio": 2,
+        "prompt": "Vary leg length from 10 to 40 cm. Resonance match stays near 100% while frequency scales as √(g/l)."
+      },
+      "quiz": {
+        "q": "Making the legs 4× longer changes the step frequency by a factor of...",
+        "options": [
+          "2",
+          "0.5",
+          "0.25"
+        ],
+        "answer": 1
+      },
+      "curriculum": "The swing leg is the resonator. In the white-paper write-up \"The Running Leg as Warminski Pendulum Oscillator\", the leg is a pendulum restrained by two tendon-like springs, and amplitude, frequency and speed rise together as energy is added (see the Warminski lesson below and Lesson 5 on the lessons path)."
     },
     {
       "id": "L4",
       "title": "4. Auto-resonance: self-excited oscillation and limit cycles",
       "minutes": 40,
-      "objectives": ["Define a self-excited (auto-resonant) oscillator", "Relate the walker's limit cycle to energy balance and orbital stability"],
+      "objectives": [
+        "Define a self-excited (auto-resonant) oscillator",
+        "Relate the walker's limit cycle to energy balance and orbital stability"
+      ],
       "body": "A self-excited oscillator draws energy from a non-oscillating source and settles at its own amplitude and frequency. Examples are the van der Pol oscillator, a bowed string and a clock escapement. The passive walker turns a constant source (gravity on the slope) into a stable limit cycle; the phase portrait shows it as a closed orbit. Disturbances (the Push button) decay geometrically, by about |λ|max per step, which links the Poincaré analysis to what students can see.",
       "grad": "apply Push, then log the stance-leg angular velocity at each heel strike. Fit the decay ratio and compare it with |λ|max from the app. Compare the walker with a van der Pol oscillator: what plays the role of negative damping?",
-      "tryIt": { "gammaDeg": 3, "legLength": 0.25, "massRatio": 2, "prompt": "Press Push several times and watch the phase portrait return to the same closed orbit." },
-      "quiz": { "q": "A limit cycle is...", "options": ["An isolated closed orbit that nearby trajectories approach or leave", "Any periodic solution of a linear system", "The fastest feasible gait"], "answer": 0 },
-      "placeholder": "[CURRICULUM] Johnny + David: auto-resonance definitions and the XTI-specific mechanism (elastic cord, knee lock)."
+      "tryIt": {
+        "gammaDeg": 3,
+        "legLength": 0.25,
+        "massRatio": 2,
+        "prompt": "Press Push several times and watch the phase portrait return to the same closed orbit."
+      },
+      "quiz": {
+        "q": "A limit cycle is...",
+        "options": [
+          "An isolated closed orbit that nearby trajectories approach or leave",
+          "Any periodic solution of a linear system",
+          "The fastest feasible gait"
+        ],
+        "answer": 0
+      },
+      "curriculum": "Auto-resonance in the running leg: the write-up drives the leg pendulum by giving its driver springs a negative damping value (the throttle). Each throttle setting has one strongly attracting steady-state cycle because \"the damping due to velocity is of higher order than the driving and the system is nonlinear\". In the ResonantRunner itself there is no drive: gravity on the slope supplies the energy, and the elastic cord and knee locks shape the motion."
+    },
+    {
+      "id": "L5W",
+      "title": "5. The running leg as a Warminski pendulum oscillator",
+      "minutes": 40,
+      "objectives": [
+        "Explain how a spring above the hip (bistable) and a spring below the hip (hardening) combine",
+        "Treat throttle as negative damping and find the steady-state energy balance",
+        "Relate nested energy shells to the walk-to-run continuum",
+        "Explain Wilberforcing and why dual-mode driving gives a period-2 foot path"
+      ],
+      "body": "With the muscles for standing and propulsion removed, two tendinous structures remain. The IlioTibial tract, attached above the hip, is maximally extended when the leg is vertical, so by itself it makes a bi-stable attractor. The adductor, attached below the hip, gives maximum restraint at the limits of the range of motion, a mono-stable hardening spring. Together they form \"a bi-stable switch encapsulated within a larger mono-stable hardening oscillation regime\". Throttle is negative damping on the driver springs: in the write-up's simulation (driver springs k = 50 N/m, rest 0.67 m; blue spring k = 1600 N/m, damping 0.10, rest 2.40 m; red spring k = 1600 N/m, damping 0.10, rest 1.50 m) a throttle of −0.07 reaches a steady state, −0.05 converges to a lower-energy cycle and −0.12 recovers from disturbances in both directions. The steady states form nested shells in phase space; amplitude, frequency and speed rise together, the velocity waveform is nearly triangular, and at the lowest energy the leg slows near mid-swing like the compass-gait slow walk. Below threshold it collapses into one attractor. A running leg also lifts and lowers the foot; elastically coupled modes trade energy back and forth (Wilberforcing), so one diagonal driver excites both, lifting the leg as it swings forward. The result is a period-2 foot path whose two loops can be tuned arbitrarily close.",
+      "grad": "use the Lesson 5 interactive. Write E = ½θ̇² + V(θ) for the teaching model and show the throttle work balances the losses over one orbit. Find the throttle threshold for collapse into a well, then measure amplitude and frequency on three shells. Propose how to analyse the dual-return Poincaré map of the period-2 oscillator; the write-up notes this has not yet been done formally.",
+      "tryIt": {
+        "gammaDeg": 3,
+        "legLength": 0.25,
+        "massRatio": 2,
+        "prompt": "Open the Throttle tab. Step the throttle −0.05, −0.07, −0.12 and press Add/Remove energy: each setting returns to its own shell."
+      },
+      "quiz": {
+        "q": "In the Warminski leg model, the throttle acts as...",
+        "options": [
+          "Extra stiffness in the IT-band spring",
+          "Negative damping on the driver springs",
+          "A brake at the end of the swing"
+        ],
+        "answer": 1
+      },
+      "curriculum": "Source: white-paper write-up \"The Running Leg as Warminski Pendulum Oscillator\" (Figs. 46–62). Full illustrated lesson: lesson-5.html."
     },
     {
       "id": "L5",
-      "title": "5. Biological locomotion exploits natural dynamics",
+      "title": "6. Biological locomotion exploits natural dynamics",
       "minutes": 30,
-      "objectives": ["Contrast inverted-pendulum walking with spring-mass running", "Use cost of transport to compare robots and animals"],
-      "body": "Walking is an inverted pendulum over the stance leg plus a pendular swing leg. Running is a spring-mass system (Blickhan 1989), with tendons such as the Achilles storing and returning elastic energy. People prefer a stride frequency close to the natural frequency of the leg pendulum (Holt, Hamill & Andres 1991). Many insects drive their wings at thoracic resonance using asynchronous flight muscle. Collins et al. (2005) report a specific cost of transport of about 0.2 for both the Cornell passive-based biped and humans, against about 3.2 for Honda's ASIMO. On the XTI, the bungee cord plays the tendon and the knee lock plays the extended stance knee.",
-      "grad": "estimate the XTI's cost of transport on the ramp, (m·g·Δh)/(m·g·d) = sin γ per unit distance, and discuss what changes when a small actuator replaces the ramp.",
-      "tryIt": { "gammaDeg": 2.5, "legLength": 0.9, "massRatio": 2, "prompt": "Set the leg length to a human-like 0.9 m and compare the step frequency with your own cadence." },
-      "quiz": { "q": "In the XTI walker the elastic cord is the analogue of a...", "options": ["Motor neuron", "Tendon", "Bone"], "answer": 1 },
-      "placeholder": "[CURRICULUM] Biology examples and references from the resonance document."
+      "objectives": [
+        "Contrast inverted-pendulum walking with spring-mass running",
+        "Use cost of transport to compare robots and animals"
+      ],
+      "body": "Walking is an inverted pendulum over the stance leg plus a pendular swing leg. Running is a spring-mass system (Blickhan 1989), with tendons such as the Achilles storing and returning elastic energy. People prefer a stride frequency close to the natural frequency of the leg pendulum (Holt, Hamill & Andres 1991). Many insects drive their wings at thoracic resonance using asynchronous flight muscle. Collins et al. (2005) report a specific cost of transport of about 0.2 for both the Cornell passive-based biped and humans, against about 3.2 for Honda's ASIMO. On the ResonantRunner, the bungee cord plays the tendon and the knee lock plays the extended stance knee. Ostrich data in the Warminski write-up (Figs. 55–56): in slow walking, ground contact is nearly as large as the swing excursion; in fast running the leg overswings well beyond step length. Step length in contact rises only slightly while swing amplitude rises exponentially toward its range limit; swing time drops to an essentially constant value and ground-contact time decreases with speed.",
+      "grad": "estimate the ResonantRunner's cost of transport on the ramp, (m·g·Δh)/(m·g·d) = sin γ per unit distance, and discuss what changes when a small actuator replaces the ramp.",
+      "tryIt": {
+        "gammaDeg": 2.5,
+        "legLength": 0.9,
+        "massRatio": 2,
+        "prompt": "Set the leg length to a human-like 0.9 m and compare the step frequency with your own cadence."
+      },
+      "quiz": {
+        "q": "In the ResonantRunner the elastic cord is the analogue of a...",
+        "options": [
+          "Motor neuron",
+          "Tendon",
+          "Bone"
+        ],
+        "answer": 1
+      },
+      "curriculum": "Biology examples from the write-up: the IT band and adductor as the two leg springs (Fig. 46) and the ostrich swing and contact envelopes from slow walking to fast running (Figs. 55–56). Illustrated in Lesson 4 on the lessons path."
     },
     {
       "id": "L6",
-      "title": "6. Build, identify and validate the XTI",
+      "title": "7. Build, identify and validate the ResonantRunner",
       "minutes": 120,
-      "objectives": ["Print and assemble the XTI", "Identify model parameters", "Validate the model against measured gait"],
+      "objectives": [
+        "Print and assemble the ResonantRunner",
+        "Identify model parameters",
+        "Validate the model against measured gait"
+      ],
       "body": "Print the parts (PLA or PETG, 0.2 mm layers, 20–30% infill, 3–4 walls, supports where needed) and assemble with 1/8-inch elastic cord. Measure leg length, part masses, centre-of-mass locations (balance test) and leg inertia (swing test). Film the walker on a measured ramp in slow motion (an iPhone shoots 240 fps), then extract step period and step length. Enter the parameters in the Lab and compare. Write an error budget covering knees, foot radius, 3D rocking, friction and cord preload.",
       "grad": "Extension: build a kneed walker model (McGeer 1990, 'Passive walking with knees') with an elastic element for the cord, and fit the cord stiffness to your data.",
-      "tryIt": { "gammaDeg": 3, "legLength": 0.25, "massRatio": 2, "prompt": "Enter your measured leg length and ramp angle, then compare with your video." },
-      "quiz": { "q": "Which effect is NOT in the app's planar compass-gait model?", "options": ["Gravity", "Heel-strike energy loss", "Lateral (side-to-side) rocking"], "answer": 2 },
-      "placeholder": "[CURRICULUM] Assembly video (David), part list, exact weights and bungee tension guide."
+      "tryIt": {
+        "gammaDeg": 3,
+        "legLength": 0.25,
+        "massRatio": 2,
+        "prompt": "Enter your measured leg length and ramp angle, then compare with your video."
+      },
+      "quiz": {
+        "q": "Which effect is NOT in the app's planar compass-gait model?",
+        "options": [
+          "Gravity",
+          "Heel-strike energy loss",
+          "Lateral (side-to-side) rocking"
+        ],
+        "answer": 2
+      },
+      "curriculum": "Reference build: the 12-inch (304.8 mm) ResonantRunner in the AR model. Weigh every printed part yourself (left and right legs should match), measure the cord's stretched and relaxed lengths, and record them with your ramp angle before filming. These measured values, not defaults, are what you enter in the Lab."
     }
   ]
 }

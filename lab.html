@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>gnARly Walker Lab · XTI passive dynamic walker</title>
+<title>gnARly Walker Lab · ResonantRunner passive dynamic walker</title>
 <meta name="theme-color" content="#0b1530">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -15,10 +15,11 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html"><span class="logo">g</span><div><b class="wordmark">gn<span>AR</span>ly</b><small>Chance Robotics × Mirai Productions · beta prototype</small></div></a>
+  <a class="brand" href="index.html"><span class="logo">g</span><div><b class="wordmark">gn<span>AR</span>ly</b><small>Built by David Patchanian · Chance Robotics × Mirai Productions LLC · beta</small></div></a>
   <nav>
     <button data-view="lessons" class="tab">Lessons</button>
     <button data-view="lab" class="tab active">Walker Lab</button>
+    <button data-view="throttle" class="tab">Throttle</button>
     <button data-view="about" class="tab">About</button>
   </nav>
 </header>
@@ -69,25 +70,41 @@
     </div>
   </section>
 
+  <section id="view-throttle" class="view">
+    <div class="wmk">
+      <h2>Throttle mode: the running leg as a Warminski oscillator</h2>
+      <p class="muted">A two-spring leg pendulum: the blue IT-band spring above the hip makes two attractors, the red adductor spring below the hip hardens toward the range limits, and the throttle is negative damping on the driver springs. Each throttle setting leaves its own closed shell in the phase portrait. Full lesson: <a href="lesson-5.html">Lesson 5</a>.</p>
+      <div class="widget" data-widget="warminski">
+        <canvas aria-label="Two-spring pendulum with phase portrait and time trace"></canvas>
+        <label class="ctl">Throttle (driver-spring damping) <b data-k="thr-v"></b><input data-k="thr" type="range" min="-0.15" max="0" step="0.005" value="-0.07"></label>
+        <div class="btnrow" data-k="presets"><button class="btn alt" data-thr="0">0 · coast</button><button class="btn alt" data-thr="-0.05">−0.05</button><button class="btn alt" data-thr="-0.07">−0.07</button><button class="btn alt" data-thr="-0.12">−0.12</button></div>
+        <div class="btnrow"><button class="btn alt" data-k="down">Remove energy</button><button class="btn alt" data-k="up">Add energy</button><button class="btn alt" data-k="reset">Reset</button></div>
+        <div class="read"><div>Swing amplitude<b data-k="amp">…</b></div><div>Swing frequency<b data-k="freq">…</b></div><div>Peak leg speed<b data-k="vel">…</b></div><div>State<b data-k="state" style="font-size:14px">…</b></div></div>
+        <p class="muted" style="font-size:12.5px">Teaching model (reduced, not fitted). Throttle steps −0.05, −0.07 and −0.12 come from the white-paper write-up “The Running Leg as Warminski Pendulum Oscillator”.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="view-lessons" class="view"><div id="lesson-list"></div></section>
 
   <section id="view-about" class="view">
     <div class="card">
       <h2>About this prototype</h2>
-      <p><b>gnARly</b> is an interactive lab built around the <a href="https://cults3d.com/en/3d-model/various/xti-passive-dynamic-robot-walker" target="_blank" rel="noopener">XTI Passive Dynamic Robot Walker</a> by Chance Robotics. Beta pilot audience: college engineering students (proposed: UWF Robotics &amp; Intelligent Systems).</p>
-      <p><b>Physics model:</b> planar compass-gait walker (straight legs, point masses, inelastic heel strike), solved in real time. The knee bend you see in the Lab is visual only. The real XTI adds knees, elastic cord and side-to-side rocking. The AR / 3D model is that real CAD, scaled to a 12-inch standing height; the on-screen Lab walker is still the compass-gait stand-in.</p>
-      <p><b>AR:</b> On iPhone and iPad, “View in your space” opens Apple Quick Look with a posed 12-inch XTI on a 3° ramp at real size (static CAD; no app install). On ARCore Android phones, Chrome can run the live physics in your room through WebXR.</p>
-      <p class="muted">gnARly prototype v0.4. Draft graduate-level science copy; curriculum by Johnny Corey Godowski &amp; David Michael Patchanian Jr. to follow. Sound by Stefan Thompson to follow.</p>
+      <p><b>gnARly</b> is an interactive lab built around the ResonantRunner, a passive dynamic walker by Chance Robotics. Beta pilot audience: college engineering students (proposed: UWF Robotics &amp; Intelligent Systems).</p>
+      <p><b>Physics model:</b> planar compass-gait walker (straight legs, point masses, inelastic heel strike), solved in real time. The knee bend you see in the Lab is visual only. The real ResonantRunner adds knees, elastic cord and side-to-side rocking. The AR / 3D model is that real CAD, scaled to a 12-inch standing height; the on-screen Lab walker is still the compass-gait stand-in.</p>
+      <p><b>AR:</b> On iPhone and iPad, “View in your space” opens Apple Quick Look with a posed 12-inch ResonantRunner on a 3° ramp at real size (static CAD; no app install). On ARCore Android phones, Chrome can run the live physics in your room through WebXR.</p>
+      <p class="muted">gnARly prototype v0.6. Built by David Patchanian (David Michael Patchanian Jr.), owner of Chance Robotics and Mirai Productions LLC (Pensacola, FL). Draft graduate-level curriculum by David Patchanian, drawing on the white-paper write-up “The Running Leg as Warminski Pendulum Oscillator” and on the FastRunner “action lectures” of Johnny Corey Godowski (Xobotix channel), our example curriculum mentor.</p>
     </div>
   </section>
 </main>
 
 <dialog id="viewer-dlg">
-  <model-viewer id="mv" src="gnarly_walker.glb" ios-src="gnarly_walker.usdz" ar ar-modes="webxr scene-viewer quick-look" camera-controls autoplay shadow-intensity="1" ar-scale="auto" alt="XTI passive dynamic walker, 12 in standing height, posed on a 3° ramp" style="width:100%;height:60vh;background:#0b1530"></model-viewer>
+  <model-viewer id="mv" src="gnarly_walker.glb" ios-src="gnarly_walker.usdz" ar ar-modes="webxr scene-viewer quick-look" camera-controls autoplay shadow-intensity="1" ar-scale="auto" alt="ResonantRunner passive dynamic walker, 12 in standing height, posed on a 3° ramp" style="width:100%;height:60vh;background:#0b1530"></model-viewer>
   <form method="dialog"><button class="primary">Close</button></form>
 </dialog>
 
 <script type="module" src="main.js"></script>
+<script type="module" src="warminski.js"></script>
 <script type="module" src="model-viewer.min.js"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
