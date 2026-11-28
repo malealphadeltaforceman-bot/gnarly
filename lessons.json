@@ -1,7 +1,7 @@
 {
   "version": "0.3-prototype",
   "level": "Graduate. Pitched at the depth of UWF's EEE 6734 Bipedal Walking Robots elective. Later tracks will teach each level of education (undergraduate, high school, public) in its own language and depth, so everyone is welcome.",
-  "note": "DRAFT graduate science copy for the UWF beta. Curriculum by David Patchanian (Chance Robotics, Mirai Productions LLC), drawing on Johnny Godowski - Robot Science, \"The Running Leg as Warminski Pendulum Oscillator,\" and on the FastRunner \"action lectures\" of Johnny Corey Godowski (Xobotix channel), the example curriculum mentor.",
+  "note": "DRAFT graduate science copy for the UWF beta. Science by Johnny Godowski - Robot Science, including \"The Running Leg as Warminski Pendulum Oscillator\" and the FastRunner \"action lectures\" on the Xobotix channel.",
   "lessons": [
     {
       "id": "L1",

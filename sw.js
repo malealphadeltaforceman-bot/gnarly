@@ -1,7 +1,7 @@
 // gnARly service worker: network-first, offline fallback. Bump VERSION on every release.
 // AR/3D model files (.usdz, .glb) are never intercepted, so Quick Look and Scene Viewer
 // always fetch them straight from the server.
-const VERSION = 'gnarly-v0.6.1';
+const VERSION = 'gnarly-v0.6.2';
 const FILES = ['./', './index.html', './lab.html', './presenter.html', './app.css', './main.js', './sim.js', './walker.js',
   './lessons.json', './lesson-1.html', './lesson-2.html', './lesson-3.html', './lesson-4.html', './lesson-5.html', './lesson-6.html', './learn.css', './learn.js', './warminski.js', './config.json', './parts.json', './three.module.js', './three.core.js', './OrbitControls.js',
   './model-viewer.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './hero.png',
