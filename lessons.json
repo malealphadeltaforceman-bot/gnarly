@@ -1,7 +1,7 @@
 {
   "version": "0.3-prototype",
   "level": "Graduate. Pitched at the depth of UWF's EEE 6734 Bipedal Walking Robots elective. Later tracks will teach each level of education (undergraduate, high school, public) in its own language and depth, so everyone is welcome.",
-  "note": "DRAFT graduate science copy for the UWF beta. Curriculum by David Patchanian (Chance Robotics, Mirai Productions LLC), drawing on the white-paper write-up \"The Running Leg as Warminski Pendulum Oscillator\" and on the FastRunner \"action lectures\" of Johnny Corey Godowski (Xobotix channel), the example curriculum mentor.",
+  "note": "DRAFT graduate science copy for the UWF beta. Curriculum by David Patchanian (Chance Robotics, Mirai Productions LLC), drawing on Johnny Godowski - Robot Science, \"The Running Leg as Warminski Pendulum Oscillator,\" and on the FastRunner \"action lectures\" of Johnny Corey Godowski (Xobotix channel), the example curriculum mentor.",
   "lessons": [
     {
       "id": "L1",
@@ -83,7 +83,7 @@
         ],
         "answer": 1
       },
-      "curriculum": "The swing leg is the resonator. In the white-paper write-up \"The Running Leg as Warminski Pendulum Oscillator\", the leg is a pendulum restrained by two tendon-like springs, and amplitude, frequency and speed rise together as energy is added (see the Warminski lesson below and Lesson 5 on the lessons path)."
+      "curriculum": "The swing leg is the resonator. In Johnny Godowski - Robot Science, \"The Running Leg as Warminski Pendulum Oscillator,\" the leg is a pendulum restrained by two tendon-like springs, and amplitude, frequency and speed rise together as energy is added (see the Warminski lesson below and Lesson 5 on the lessons path)."
     },
     {
       "id": "L4",
@@ -110,7 +110,7 @@
         ],
         "answer": 0
       },
-      "curriculum": "Auto-resonance in the running leg: the write-up drives the leg pendulum by giving its driver springs a negative damping value (the throttle). Each throttle setting has one strongly attracting steady-state cycle because \"the damping due to velocity is of higher order than the driving and the system is nonlinear\". In the ResonantRunner itself there is no drive: gravity on the slope supplies the energy, and the elastic cord and knee locks shape the motion."
+      "curriculum": "Auto-resonance in the running leg: in Johnny Godowski - Robot Science, the leg pendulum is driven by giving its driver springs a negative damping value (the throttle). Each throttle setting has one strongly attracting steady-state cycle because \"the damping due to velocity is of higher order than the driving and the system is nonlinear\". In the ResonantRunner itself there is no drive: gravity on the slope supplies the energy, and the elastic cord and knee locks shape the motion."
     },
     {
       "id": "L5W",
@@ -122,8 +122,8 @@
         "Relate nested energy shells to the walk-to-run continuum",
         "Explain Wilberforcing and why dual-mode driving gives a period-2 foot path"
       ],
-      "body": "With the muscles for standing and propulsion removed, two tendinous structures remain. The IlioTibial tract, attached above the hip, is maximally extended when the leg is vertical, so by itself it makes a bi-stable attractor. The adductor, attached below the hip, gives maximum restraint at the limits of the range of motion, a mono-stable hardening spring. Together they form \"a bi-stable switch encapsulated within a larger mono-stable hardening oscillation regime\". Throttle is negative damping on the driver springs: in the write-up's simulation (driver springs k = 50 N/m, rest 0.67 m; blue spring k = 1600 N/m, damping 0.10, rest 2.40 m; red spring k = 1600 N/m, damping 0.10, rest 1.50 m) a throttle of −0.07 reaches a steady state, −0.05 converges to a lower-energy cycle and −0.12 recovers from disturbances in both directions. The steady states form nested shells in phase space; amplitude, frequency and speed rise together, the velocity waveform is nearly triangular, and at the lowest energy the leg slows near mid-swing like the compass-gait slow walk. Below threshold it collapses into one attractor. A running leg also lifts and lowers the foot; elastically coupled modes trade energy back and forth (Wilberforcing), so one diagonal driver excites both, lifting the leg as it swings forward. The result is a period-2 foot path whose two loops can be tuned arbitrarily close.",
-      "grad": "use the Lesson 5 interactive. Write E = ½θ̇² + V(θ) for the teaching model and show the throttle work balances the losses over one orbit. Find the throttle threshold for collapse into a well, then measure amplitude and frequency on three shells. Propose how to analyse the dual-return Poincaré map of the period-2 oscillator; the write-up notes this has not yet been done formally.",
+      "body": "With the muscles for standing and propulsion removed, two tendinous structures remain. The IlioTibial tract, attached above the hip, is maximally extended when the leg is vertical, so by itself it makes a bi-stable attractor. The adductor, attached below the hip, gives maximum restraint at the limits of the range of motion, a mono-stable hardening spring. Together they form \"a bi-stable switch encapsulated within a larger mono-stable hardening oscillation regime\". Throttle is negative damping on the driver springs: in the simulation in Johnny Godowski - Robot Science (driver springs k = 50 N/m, rest 0.67 m; blue spring k = 1600 N/m, damping 0.10, rest 2.40 m; red spring k = 1600 N/m, damping 0.10, rest 1.50 m) a throttle of −0.07 reaches a steady state, −0.05 converges to a lower-energy cycle and −0.12 recovers from disturbances in both directions. The steady states form nested shells in phase space; amplitude, frequency and speed rise together, the velocity waveform is nearly triangular, and at the lowest energy the leg slows near mid-swing like the compass-gait slow walk. Below threshold it collapses into one attractor. A running leg also lifts and lowers the foot; elastically coupled modes trade energy back and forth (Wilberforcing), so one diagonal driver excites both, lifting the leg as it swings forward. The result is a period-2 foot path whose two loops can be tuned arbitrarily close.",
+      "grad": "use the Lesson 5 interactive. Write E = ½θ̇² + V(θ) for the teaching model and show the throttle work balances the losses over one orbit. Find the throttle threshold for collapse into a well, then measure amplitude and frequency on three shells. Propose how to analyse the dual-return Poincaré map of the period-2 oscillator; Johnny Godowski - Robot Science notes this has not yet been done formally.",
       "tryIt": {
         "gammaDeg": 3,
         "legLength": 0.25,
@@ -139,7 +139,7 @@
         ],
         "answer": 1
       },
-      "curriculum": "Source: white-paper write-up \"The Running Leg as Warminski Pendulum Oscillator\" (Figs. 46–62). Full illustrated lesson: lesson-5.html."
+      "curriculum": "Source: Johnny Godowski - Robot Science, \"The Running Leg as Warminski Pendulum Oscillator\" (Figs. 46–62). Full illustrated lesson: lesson-5.html."
     },
     {
       "id": "L5",
@@ -149,7 +149,7 @@
         "Contrast inverted-pendulum walking with spring-mass running",
         "Use cost of transport to compare robots and animals"
       ],
-      "body": "Walking is an inverted pendulum over the stance leg plus a pendular swing leg. Running is a spring-mass system (Blickhan 1989), with tendons such as the Achilles storing and returning elastic energy. People prefer a stride frequency close to the natural frequency of the leg pendulum (Holt, Hamill & Andres 1991). Many insects drive their wings at thoracic resonance using asynchronous flight muscle. Collins et al. (2005) report a specific cost of transport of about 0.2 for both the Cornell passive-based biped and humans, against about 3.2 for Honda's ASIMO. On the ResonantRunner, the bungee cord plays the tendon and the knee lock plays the extended stance knee. Ostrich data in the Warminski write-up (Figs. 55–56): in slow walking, ground contact is nearly as large as the swing excursion; in fast running the leg overswings well beyond step length. Step length in contact rises only slightly while swing amplitude rises exponentially toward its range limit; swing time drops to an essentially constant value and ground-contact time decreases with speed.",
+      "body": "Walking is an inverted pendulum over the stance leg plus a pendular swing leg. Running is a spring-mass system (Blickhan 1989), with tendons such as the Achilles storing and returning elastic energy. People prefer a stride frequency close to the natural frequency of the leg pendulum (Holt, Hamill & Andres 1991). Many insects drive their wings at thoracic resonance using asynchronous flight muscle. Collins et al. (2005) report a specific cost of transport of about 0.2 for both the Cornell passive-based biped and humans, against about 3.2 for Honda's ASIMO. On the ResonantRunner, the bungee cord plays the tendon and the knee lock plays the extended stance knee. Ostrich data in Johnny Godowski - Robot Science (Figs. 55–56): in slow walking, ground contact is nearly as large as the swing excursion; in fast running the leg overswings well beyond step length. Step length in contact rises only slightly while swing amplitude rises exponentially toward its range limit; swing time drops to an essentially constant value and ground-contact time decreases with speed.",
       "grad": "estimate the ResonantRunner's cost of transport on the ramp, (m·g·Δh)/(m·g·d) = sin γ per unit distance, and discuss what changes when a small actuator replaces the ramp.",
       "tryIt": {
         "gammaDeg": 2.5,
@@ -166,7 +166,7 @@
         ],
         "answer": 1
       },
-      "curriculum": "Biology examples from the write-up: the IT band and adductor as the two leg springs (Fig. 46) and the ostrich swing and contact envelopes from slow walking to fast running (Figs. 55–56). Illustrated in Lesson 4 on the lessons path."
+      "curriculum": "Biology examples from Johnny Godowski - Robot Science: the IT band and adductor as the two leg springs (Fig. 46) and the ostrich swing and contact envelopes from slow walking to fast running (Figs. 55–56). Illustrated in Lesson 4 on the lessons path."
     },
     {
       "id": "L6",

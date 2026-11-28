@@ -1,13 +1,13 @@
 // gnARly: the running leg as a Warminski pendulum oscillator (interactive).
-// A reduced one-degree-of-freedom teaching model with the ingredients named in the write-up
-// "The Running Leg as Warminski Pendulum Oscillator":
+// A reduced one-degree-of-freedom teaching model with the ingredients named in
+// Johnny Godowski - Robot Science, "The Running Leg as Warminski Pendulum Oscillator":
 //   * IT-band spring above the hip  -> bistable switch (two attractors either side of vertical)
 //   * adductor spring below the hip -> hardening, mono-stable restraint toward the range limits
 //   * throttle = negative damping on the driver springs (adds energy)
 //   * velocity-dependent losses of higher order than the drive -> one strong attractor per throttle
 // Equation (angle th in rad, w = dth/dt):
 //   th'' = W^2 (th - th^3 / thw^2) - S (c0 + throttle + beta w^2 / W^2) w
-// The documented spring settings of the write-up's simulation are shown in the lesson for reference;
+// The documented spring settings from Johnny Godowski - Robot Science are shown in the lesson for reference;
 // the geometry and scaling here are illustrative, not fitted.
 const W0 = 2 * Math.PI * 0.9, THW = 0.25, C0 = 0.03, BETA = 0.9, S = 14.0;
 const acc = (x, v, thr) => W0 * W0 * (x - (x * x * x) / (THW * THW)) - S * (C0 + thr + (BETA * v * v) / (W0 * W0)) * v;
