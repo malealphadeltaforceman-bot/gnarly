@@ -220,7 +220,7 @@ const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfor
 async function initAR() {
   const btn = $('btn-ar');
   if (isIOS) {
-    // iPhone/iPad: Safari has no WebXR; use Apple AR Quick Look with the animated USDZ
+    // iPhone/iPad: Safari has no WebXR; use Apple AR Quick Look with the posed 12-in USDZ
     btn.hidden = true; $('btn-ql').hidden = false;
     return;
   }

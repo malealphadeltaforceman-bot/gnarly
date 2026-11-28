@@ -95,16 +95,16 @@
     </a>
     <div class="ar-cta">
       <a class="btn device-ios" rel="ar" href="gnarly_walker.usdz"><img src="icon-192.png" alt="">View in your space (AR)</a>
-      <p class="small device-ios">Opens Apple AR Quick Look. Point at the floor or a table and the walker steps down a 3° ramp at real size. Nothing to install.</p>
+      <p class="small device-ios">Opens Apple AR Quick Look. Point at the floor or a table and the 12-inch teaching tool appears on a 3° ramp at real size. Nothing to install.</p>
       <div class="device-other">
         <p class="small">AR Quick Look needs an iPhone or iPad (Safari). On Android or a computer, use the 3D viewer below; ARCore phones get an AR button inside it.</p>
       </div>
       <a class="btn alt" href="lab.html">Open the Walker Lab (live physics)</a>
       <div class="alts device-ios">
-        <a class="alt-ar" rel="ar" href="gnarly_walker_xform.usdz"><img src="hero.png" alt="Walker preview">Backup B: walking</a>
+        <a class="alt-ar" rel="ar" href="gnarly_walker_xform.usdz"><img src="hero.png" alt="Walker preview">Backup B: 12-in posed model</a>
         <a class="alt-ar" rel="ar" href="gnarly_walker_static.usdz"><img src="hero.png" alt="Walker preview">Backup C: still</a>
       </div>
-      <p class="small device-ios">If the main button doesn't animate on your phone, try Backup B. Backup C is a still model.</p>
+      <p class="small device-ios">The AR model is a posed CAD of the 12-inch teaching tool (static — the original walk clip belonged to a different rig and was not retargeted). Backups B and C are the same still model.</p>
     </div>
   </div>
 
@@ -124,7 +124,7 @@
     <h2>What you are looking at</h2>
     <div class="grid">
       <div class="stat"><b>0</b><small>motors, sensors or code on the robot</small></div>
-      <div class="stat"><b>2.7 Hz</b><small>step rate of a 25 cm-leg walker on a 3° ramp</small></div>
+      <div class="stat"><b>2.7 Hz</b><small>step rate of a 25 cm-leg compass-gait model on a 3° ramp</small></div>
       <div class="stat"><b>96%</b><small>match between step time and the leg's own pendulum swing</small></div>
       <div class="stat"><b>4.4°</b><small>steepest ramp before the gait period-doubles</small></div>
     </div>
@@ -133,7 +133,8 @@
 
   <section>
     <h2>Spin it in 3D</h2>
-    <model-viewer src="gnarly_walker.glb" ios-src="gnarly_walker.usdz" alt="Animated XTI-style passive walker on a ramp" camera-controls autoplay ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" camera-orbit="30deg 70deg 1.6m" touch-action="pan-y"></model-viewer>
+    <p class="note">The 3D and AR model is the real XTI, scaled to a 12-inch standing height (304.8 mm from the soles to the top of the hip). It is a posed CAD snapshot on a 1 m, 3° ramp.</p>
+    <model-viewer src="gnarly_walker.glb" ios-src="gnarly_walker.usdz" alt="XTI passive dynamic walker, 12 in standing height, posed on a 3° ramp" camera-controls autoplay ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" camera-orbit="30deg 70deg 1.8m" touch-action="pan-y"></model-viewer>
   </section>
 
   <section>
