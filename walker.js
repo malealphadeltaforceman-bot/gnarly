@@ -81,23 +81,42 @@ export function poseWalker(w, pose, aIsLeg0 = true) {
   }
 }
 
-// Small always-visible markers: hip axle (white), CG (yellow), metacenter (pink).
-export const MARKER_COLORS = { hip: 0xffffff, cg: 0xffd23f, meta: 0xff4fa8 };
+// Markers: hip axle (white), CG (yellow), metacenter (pink), GRF lines (green) through M.
+export const MARKER_COLORS = { hip: 0xffffff, cg: 0xffd23f, meta: 0xff4fa8, grf: 0x5ee0a0 };
 export function buildMarkers(l) {
   const grp = new THREE.Group(); grp.name = 'markers'; grp.renderOrder = 10;
   const z = l * 0.16 * 2.2, r = l * 0.022;
-  const dot = (c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true, opacity: 0.95 })); m.renderOrder = 11; grp.add(m); return m; };
+  const dot = (c, rr = r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(rr, 16, 12), new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true, opacity: 0.95 })); m.renderOrder = 11; grp.add(m); return m; };
   const lineMat = new THREE.LineDashedMaterial({ color: MARKER_COLORS.meta, dashSize: l * 0.03, gapSize: l * 0.02, depthTest: false, transparent: true, opacity: 0.8 });
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]), lineMat); line.renderOrder = 10; grp.add(line);
-  grp.userData = { z, hip: dot(MARKER_COLORS.hip), cg: dot(MARKER_COLORS.cg), meta: dot(MARKER_COLORS.meta), line };
+  const grfMat = new THREE.LineBasicMaterial({ color: MARKER_COLORS.grf, depthTest: false, transparent: true, opacity: 0.9 });
+  const grf = [0, 1, 2, 3].map(() => {
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), grfMat.clone());
+    ln.renderOrder = 10; ln.visible = false; grp.add(ln); return ln;
+  });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.7, r * 0.22, 8, 20), new THREE.MeshBasicMaterial({ color: MARKER_COLORS.meta, depthTest: false, transparent: true, opacity: 0.95 }));
+  ring.renderOrder = 11; grp.add(ring);
+  grp.userData = { z, hip: dot(MARKER_COLORS.hip), cg: dot(MARKER_COLORS.cg), meta: dot(MARKER_COLORS.meta, r * 1.15), line, grf, ring };
   return grp;
 }
 export function updateMarkers(grp, m) {
-  const { z, hip, cg, meta, line } = grp.userData;
+  const { z, hip, cg, meta, line, grf, ring } = grp.userData;
   hip.position.set(m.hip[0], m.hip[1], z); cg.position.set(m.cg[0], m.cg[1], z); meta.position.set(m.meta[0], m.meta[1], z);
+  ring.position.set(m.meta[0], m.meta[1], z);
   const pos = line.geometry.attributes.position;
   pos.setXYZ(0, m.meta[0], m.meta[1], z); pos.setXYZ(1, m.cg[0], m.cg[1], z); pos.setXYZ(2, m.hip[0], m.hip[1], z);
   pos.needsUpdate = true; line.computeLineDistances(); line.geometry.computeBoundingSphere();
+  const pads = m.pads || [];
+  grf.forEach((ln, i) => {
+    if (i < pads.length) {
+      ln.visible = true;
+      const gp = ln.geometry.attributes.position;
+      gp.setXYZ(0, pads[i][0], pads[i][1], z);
+      gp.setXYZ(1, m.meta[0], m.meta[1], z);
+      gp.needsUpdate = true;
+      ln.geometry.computeBoundingSphere();
+    } else ln.visible = false;
+  });
 }
 
 export function buildRamp(gammaDeg, length = 3, width = 0.4, thick = 0.02) {

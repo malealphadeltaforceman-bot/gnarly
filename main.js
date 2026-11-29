@@ -97,7 +97,7 @@ function updateReadouts() {
   const half = swingPendulumPeriod(params) / 2;
   $('r-pend').textContent = `${half.toFixed(3)} s`;
   if (!g || !g.ok) {
-    ['r-freq', 'r-period', 'r-res', 'r-len', 'r-rho'].forEach((id) => ($(id).textContent = '–'));
+    ['r-freq', 'r-period', 'r-res', 'r-len', 'r-rho', 'r-rho2'].forEach((id) => { if ($(id)) $(id).textContent = '–'; });
     setStatus('No periodic gait found for these settings: watch it fall');
     return;
   }
@@ -107,9 +107,13 @@ function updateReadouts() {
   $('r-res').textContent = `${match.toFixed(0)} %`;
   $('r-len').textContent = `${(g.stepLength * 100).toFixed(1)} cm`;
   $('r-rho').textContent = g.rho.toFixed(2);
+  if ($('r-rho2')) $('r-rho2').textContent = (g.rho2 != null ? g.rho2 : g.rho * g.rho).toFixed(2);
+  const rho2 = g.rho2 != null ? g.rho2 : g.rho * g.rho;
   setStatus(g.stable
-    ? `Stable gait ✓ (|λ| = ${g.rho.toFixed(2)} < 1)`
-    : `Unstable period-1 gait (|λ| = ${g.rho.toFixed(2)} > 1): expect period doubling, chaos or a fall`);
+    ? `Stable gait ✓ (1-step |λ| = ${g.rho.toFixed(2)} < 1, 2-step |λ| = ${rho2.toFixed(2)})`
+    : (rho2 < 1
+      ? `Period-1 map unstable (|λ|₁ = ${g.rho.toFixed(2)} > 1) but 2-step |λ| = ${rho2.toFixed(2)} < 1: may be a two-pass orbit (Vol. 2)`
+      : `Unstable period-1 gait (|λ|₁ = ${g.rho.toFixed(2)} > 1, |λ|₂ = ${rho2.toFixed(2)}): expect period doubling, chaos or a fall`));
 }
 
 // ---------- phase portrait ----------
@@ -301,6 +305,7 @@ restart();
 initAR();
 loadLessons().then(() => { if (location.hash === '#lessons') showView('lessons'); });
 if (location.hash === '#throttle') showView('throttle');
+if (location.hash === '#about' || location.hash === '#family-tree') showView('about');
 window.__chance = {
   THREE, scene, camera, ui, restart, bodyGeom, snapCamera() { snapNext = true; },
   get walker() { return walker; }, get params() { return params; }, get gait() { return gait; }, get runner() { return runner; }, get ground() { return ground; },

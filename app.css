@@ -92,3 +92,12 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .legend .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 4px 0 6px; vertical-align:middle; box-shadow:0 0 0 1px rgba(0,0,0,.4); }
 .legend .dot:first-child { margin-left:0; }
 .ar-status { flex-basis:100%; font-size:12px; text-align:center; margin-top:4px; }
+.family { margin: 16px 0 8px; }
+.family h2 { font-size: 18px; margin: 0 0 8px; }
+.family > p { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.family ol { list-style: none; margin: 12px 0 0; padding: 0 0 0 2px; border-left: 2px solid #2a3a72; }
+.family li { position: relative; padding: 0 0 11px 18px; font-size: 13.5px; line-height: 1.45; }
+.family li:last-child { padding-bottom: 0; }
+.family li::before { content: ""; position: absolute; left: -5px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: #ff5fb8; box-shadow: 0 0 0 2px #0b1530; }
+.family li b { color: #ffd23f; }
+.legend .grf { background: #5ee0a0; }

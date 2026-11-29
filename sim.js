@@ -229,22 +229,29 @@ export class Runner {
 
 // ===========================================================================
 // ResonantRunner body model (used by the Walker Lab and live AR).
-// The lessons above keep the classic compass gait so their published numbers
-// stay put; the Lab adds the robot's real layout on top of it:
+// The lessons keep the classic compass-gait teaching model so their published
+// numbers stay put; the Lab adds the ResonantRunner's layout on top of it:
 //
 //  * CG forward of the hip. The hip mass mh is a rigid hip deck that pivots on
 //    the hip axle. Its centre of gravity sits CG_FORWARD ahead of the axle
 //    (downhill, walking direction) and CG_UP above it.
-//  * Metacenter above both. In Johnny Godowski's MetaCentric model the ground
-//    forces converge at a metacenter above the CG (about 1.8x the CG height).
-//    The deck rights itself the way a ship does: a righting moment that grows
-//    with tilt away from square-to-the-ramp, stiff enough that the net pitch
-//    stiffness about the axle is mh*g*GM, GM = metacenter height above the CG.
-//    Like a ship's buoyancy it comes from the support: the stance foot pad lies
-//    flat on the ramp and carries it to the ground (both pads are flat at heel
-//    strike, so hand-over is seamless). Metacenter above the CG = self-righting,
-//    and the forward CG trims the deck slightly nose-down. Put the metacenter
-//    below the CG (?meta=1.0) and the deck tips over and the robot falls.
+//  * Metacenter above both (Dave's rule). Volume 4 (Morphological Control)
+//    documents the idea: if the ground-reaction-force pattern converges at a
+//    point M above the centre of mass, a pitch (or roll) disturbance can shift
+//    the force line and produce a restoring moment. Roll is the same idea in
+//    the lateral plane; this lab is planar, so roll is not simulated.
+//  * Teaching model (Vol. 0: a teaching simplification, not a measured contact
+//    patch). The stance foot is still a pin, so a force at the contact does no
+//    virtual work. We take the resultant GRF as the ramp-normal load acting
+//    through a body-fixed M (same forward offset as the CG, higher than both
+//    the hip and the CG). The moment about the CG is then mh g GM sin(α),
+//    where α is the angle of (M − G) from the ramp normal and GM is the height
+//    of M above the CG. Heel and toe GRF lines are drawn through M. Put M
+//    below the CG (?meta < 1) and the deck tips over and the robot falls.
+//  * Volume 2 notes that a coupled-mode gait may be a two-pass (period-2)
+//    orbit, so a one-step Poincaré map can mis-label it. findGaitB reports
+//    both 1-step |λ| and 2-step |λ|. The default 3° compass-gait teaching
+//    model is a period-1 orbit.
 //
 // q = [th1 stance, th2 swing, phi deck pitch]; all angles from vertical,
 // positive = leaning downhill. State = [th1, th2, phi, w1, w2, wphi].
@@ -257,7 +264,7 @@ export const BODY_DEFAULTS = {
   cgUp: 0.06,            // body CG above the hip axle      (x l)
   metaRatio: 1.8,        // metacenter height / CG height, both above the ground
   deckGyration: 0.10,    // hip-deck radius of gyration about its CG (x l)
-  metaDamping: 0.7,      // damping ratio of the deck's righting motion
+  metaDamping: 0.7,      // damping ratio of the GRF-through-M righting motion
 };
 
 export function resonantRunnerParams() { return { ...defaultParams(), body: { ...BODY_DEFAULTS } }; }
@@ -266,12 +273,12 @@ export function bodyGeom(p) {
   const B = p.body, l = p.l;
   const cf = B.cgForward * l, cu = B.cgUp * l;
   const hMeta = B.metaRatio * (l + cu) - l;           // metacenter above the hip axle
-  const kM = p.mh * G * hMeta;                         // righting stiffness about the axle
   const Id = p.mh * (B.deckGyration * l) ** 2;
   const Ihip = Id + p.mh * (cf * cf + cu * cu);
-  const kNet = p.mh * G * (hMeta - cu);                // = mh g GM
+  const kNet = p.mh * G * (hMeta - cu);                // teaching: mh g GM, moment about the CG
+  const kM = kNet;                                     // alias (older ship-about-axle stiffness retired)
   const cM = 2 * B.metaDamping * Math.sqrt(Math.max(kNet, 1e-9) * Ihip);
-  return { cf, cu, hMeta, GM: hMeta - cu, kM, Id, cM };
+  return { cf, cu, hMeta, GM: hMeta - cu, kM, kNet, Id, cM };
 }
 
 // point masses as sums of terms L*(sin(q_i+psi), cos(q_i+psi)), stance foot at origin
@@ -310,11 +317,12 @@ export function derivB(p, s) {
     }
   }
   M[2][2] += bg.Id;
-  // metacentric righting moment, referenced to the ramp (square to the deck the
-  // stance pad is lying on) and reacted by the ground through that pad
+  // Teaching model of Vol. 4 GRF convergence: resultant load through body-fixed
+  // M, ramp-normal, moment mh g GM sin(α) about the CG, applied on the deck.
+  // α = deck angle minus the ramp angle, because G–M is the deck normal.
   const gam = (p.gammaDeg * Math.PI) / 180;
   const e = q[2] - gam, ed = qd[2];
-  rhs[2] -= bg.kM * Math.sin(e) + bg.cM * ed;
+  rhs[2] -= bg.kNet * Math.sin(e) + bg.cM * ed;
   const acc = solveN(M, rhs);
   return [qd[0], qd[1], qd[2], acc[0], acc[1], acc[2]];
 }
@@ -445,10 +453,44 @@ export function findGaitB(p, guess) {
     }
   }
   const x = sol.x, rho = spectralRadius(sol.J);
+  const rho2 = spectralRadius(matMul(sol.J, sol.J));   // 2-step map; for a period-1 orbit, ≈ ρ²
   const state = [x[0], 2 * gam - x[0], x[1], x[2], x[3], x[4]];
   const r1 = stepB({ ...p, _bg: bodyGeom(p) }, state, 0.001);
   if (r1.fell) return { ok: false };
-  return { ok: true, x, state, period: r1.t, stepLength: Math.hypot(...r1.stepVec), rho, stable: rho < 1 };
+  return { ok: true, x, state, period: r1.t, stepLength: Math.hypot(...r1.stepVec), rho, rho2, stable: rho < 1, stable2: rho2 < 1 };
+}
+
+// Square product of two n×n matrices (used for the two-step monodromy J²).
+function matMul(A, B) {
+  const n = A.length, C = A.map(() => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) for (let j = 0; j < n; j++) C[i][j] += A[i][k] * B[k][j];
+  return C;
+}
+
+// Two-step Poincaré map P∘P and its Newton search. Volume 2: a coupled-mode
+// gait may repeat every two contacts; a one-step map can then look unstable
+// or non-repeating when the two-step map is the right test. For a period-1
+// orbit, a 2-step fixed point is the same state and |λ|₂ ≈ |λ|₁².
+export function PB2(p, x) {
+  const y = PB(p, x); return y ? PB(p, y) : null;
+}
+export function newtonB2(p, x0) {
+  let x = x0.slice();
+  for (let it = 0; it < 30; it++) {
+    const fx = PB2(p, x); if (!fx) return null;
+    const r = fx.map((v, i) => v - x[i]);
+    const J = x.map(() => new Array(5).fill(0)), eps = 1e-6;
+    for (let j = 0; j < 5; j++) {
+      const xp = x.slice(); xp[j] += eps; const fp = PB2(p, xp); if (!fp) return null;
+      for (let i = 0; i < 5; i++) J[i][j] = (fp[i] - fx[i]) / eps;
+    }
+    if (Math.hypot(...r) < 1e-9) return { x, J, rho: spectralRadius(J) };
+    const A = J.map((row, i) => row.map((v, j) => v - (i === j ? 1 : 0)));
+    const dx = solveN(A, r.map((v) => -v));
+    let lam = 1; const nd = Math.hypot(...dx); if (nd > 0.2) lam = 0.2 / nd;
+    x = x.map((v, i) => v + lam * dx[i]);
+  }
+  return null;
 }
 
 // ---------------- the world: ramp + floor ----------------
@@ -525,11 +567,11 @@ export class RobotRunner {
   walkPose(s = this.s, flex = this.flex) {
     const l = this.p.l, F = this.foot;
     const H = [F[0] + l * Math.sin(s[0]), F[1] + l * Math.cos(s[0])];
-    const ref = 0.5 * (s[0] + s[1]);
     return {
       hip: H, deck: s[2],
       legs: [{ th: s[0], flex: 0, pad: this.gam }, { th: s[1], flex, pad: this.gam }],
-      meta: add(H, scl([Math.sin(ref), Math.cos(ref)], this.bg.hMeta)),
+      // body-fixed M: same forward offset as the CG, above both hip and CG
+      meta: add(H, rotCW([this.bg.cf, this.bg.hMeta], s[2])),
     };
   }
   pose() {
@@ -542,7 +584,17 @@ export class RobotRunner {
     };
   }
   points() { return posePoints(this.pose(), this.p.l, this.bg); }
-  markers() { const P = this.pose(); return { hip: P.hip, meta: P.meta, cg: add(P.hip, rotCW([this.bg.cf, this.bg.cu], P.deck)) }; }
+  markers() {
+    const P = this.pose();
+    const cg = add(P.hip, rotCW([this.bg.cf, this.bg.cu], P.deck));
+    const pads = [];
+    const want = this.mode === 'walk' ? ['pad0'] : ['pad0', 'pad1'];
+    for (const [n, Q] of this.points()) {
+      if (!want.includes(n)) continue;
+      if (this.mode === 'walk' || this.ground.clearance(Q) < 0.04 * this.p.l) pads.push(Q);
+    }
+    return { hip: P.hip, meta: P.meta, cg, pads };
+  }
   clearance() { let m = Infinity; for (const [name, P] of this.points()) if (name !== 'cg') m = Math.min(m, this.ground.clearance(P)); return m; }
   swingClear(s, flex) {
     const pts = posePoints(this.walkPose(s, flex), this.p.l, null);

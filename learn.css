@@ -73,3 +73,14 @@ body.not-ios .device-other { display:block; }
 }
 .more { display:grid; grid-template-columns: 1fr; gap: 0 14px; }
 @media (min-width: 700px), (orientation: landscape) and (max-height: 600px) { .more { grid-template-columns: 1fr 1fr; } .more .gallery, .more .credit { grid-column: 1 / -1; } }
+
+/* Prototype family tree */
+.family { margin: 22px 0 8px; }
+.family h2 { margin-bottom: 8px; }
+.family > p { color: var(--muted, #9aa9cf); font-size: 14.5px; line-height: 1.5; }
+.family ol { list-style: none; margin: 12px 0 0; padding: 0 0 0 2px; border-left: 2px solid #2a3a72; }
+.family li { position: relative; padding: 0 0 12px 18px; font-size: 14.5px; line-height: 1.45; }
+.family li:last-child { padding-bottom: 0; }
+.family li::before { content: ""; position: absolute; left: -5px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: #ff5fb8; box-shadow: 0 0 0 2px #060b1a; }
+.family li b { color: #ffd23f; }
+.family .src { font-size: 12.5px; color: var(--muted, #9aa9cf); margin-top: 10px; }
