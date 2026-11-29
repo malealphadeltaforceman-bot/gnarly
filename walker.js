@@ -1,6 +1,7 @@
 // Procedural ResonantRunner-style walker + ramp, with an STL->GLB asset-swap hook.
 // Colours follow the photos on the Cults3D listing: blue hip frame, red legs.
 import * as THREE from 'three';
+import { SHAPE } from './sim.js';
 
 export const COLORS = { pelvis: 0x1f4fd8, leg: 0xd62828, foot: 0xd62828, cord: 0x222222, ramp: 0xc9b38a, knee: 0xeeeeee };
 
@@ -16,13 +17,17 @@ function makeLeg(l, side) {
   const knee = new THREE.Group(); knee.position.y = -l / 2; knee.name = `knee_${side}`;
   const kneeCap = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.45, w * 0.45, d * 1.4, 16), mat(COLORS.knee));
   kneeCap.rotation.x = Math.PI / 2;
-  const shank = new THREE.Mesh(new THREE.BoxGeometry(w * 0.85, l / 2 - l * 0.04, d), mat(COLORS.leg));
-  shank.position.y = -(l / 2 - l * 0.04) / 2; shank.name = 'shank'; shank.castShadow = true;
-  const foot = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.7, w * 0.9, l * 0.04, 20), mat(COLORS.foot));
-  foot.position.y = -l / 2 + l * 0.02; foot.name = 'foot'; foot.castShadow = true;
-  knee.add(kneeCap, shank, foot);
+  const pt = SHAPE.padThick * l, sh = l / 2 - pt * 1.4;
+  const shank = new THREE.Mesh(new THREE.BoxGeometry(w * 0.85, sh, d), mat(COLORS.leg));
+  shank.position.y = -sh / 2; shank.name = 'shank'; shank.castShadow = true;
+  // foot pad on an ankle pin at the sole: lies flat on the ramp (matches sim.js SHAPE)
+  const ankle = new THREE.Group(); ankle.position.y = -l / 2; ankle.name = `ankle_${side}`;
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(2 * SHAPE.padHalf * l, pt, d * 1.8), mat(COLORS.foot));
+  foot.position.y = pt / 2; foot.name = 'foot'; foot.castShadow = true;
+  ankle.add(foot);
+  knee.add(kneeCap, shank, ankle);
   hip.add(thigh, knee);
-  hip.userData = { thigh, knee, shank, foot };
+  hip.userData = { thigh, knee, shank, foot, ankle };
   return hip;
 }
 
@@ -53,13 +58,19 @@ export function buildWalker(l = 0.25) {
   return root;
 }
 
-// Pose the walker from sim state. th = leg angle from vertical (rad), knee = visual flex.
-export function poseWalker(w, hipPos, thA, thB, kneeA = 0, kneeB = 0) {
-  const { hipAxle, legA, legB, cords } = w.userData;
-  hipAxle.position.set(hipPos[0], hipPos[1], 0);
-  legA.rotation.z = -thA; legB.rotation.z = -thB;
-  legA.userData.knee.rotation.z = -kneeA; legB.userData.knee.rotation.z = -kneeB; // flexion swings the shank backward
-  // pelvis stays level-ish (it is a free body on the axle in the real build)
+// Pose the walker from a sim.js pose {hip, deck, legs:[{th, flex, pad}]}.
+// th = leg angle from vertical, flex = knee fold (shank swings back), pad = foot
+// pad angle (clockwise from level), deck = hip-deck pitch. aIsLeg0: leg A is legs[0].
+export function poseWalker(w, pose, aIsLeg0 = true) {
+  const { hipAxle, pelvis, legA, legB, cords } = w.userData;
+  hipAxle.position.set(pose.hip[0], pose.hip[1], 0);
+  const [gA, gB] = aIsLeg0 ? pose.legs : [pose.legs[1], pose.legs[0]];
+  for (const [leg, g] of [[legA, gA], [legB, gB]]) {
+    leg.rotation.z = -g.th;
+    leg.userData.knee.rotation.z = -g.flex;
+    leg.userData.ankle.rotation.z = g.th + g.flex - g.pad;
+  }
+  pelvis.rotation.z = -pose.deck;
   const tmp = new THREE.Vector3();
   w.updateMatrixWorld(true);
   for (const c of cords) {
@@ -68,6 +79,25 @@ export function poseWalker(w, hipPos, thA, thB, kneeA = 0, kneeB = 0) {
     c.leg.userData.knee.getWorldPosition(tmp); w.worldToLocal(tmp);
     pos.setXYZ(0, a.x, a.y, a.z); pos.setXYZ(1, tmp.x, tmp.y, tmp.z); pos.needsUpdate = true;
   }
+}
+
+// Small always-visible markers: hip axle (white), CG (yellow), metacenter (pink).
+export const MARKER_COLORS = { hip: 0xffffff, cg: 0xffd23f, meta: 0xff4fa8 };
+export function buildMarkers(l) {
+  const grp = new THREE.Group(); grp.name = 'markers'; grp.renderOrder = 10;
+  const z = l * 0.16 * 2.2, r = l * 0.022;
+  const dot = (c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true, opacity: 0.95 })); m.renderOrder = 11; grp.add(m); return m; };
+  const lineMat = new THREE.LineDashedMaterial({ color: MARKER_COLORS.meta, dashSize: l * 0.03, gapSize: l * 0.02, depthTest: false, transparent: true, opacity: 0.8 });
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]), lineMat); line.renderOrder = 10; grp.add(line);
+  grp.userData = { z, hip: dot(MARKER_COLORS.hip), cg: dot(MARKER_COLORS.cg), meta: dot(MARKER_COLORS.meta), line };
+  return grp;
+}
+export function updateMarkers(grp, m) {
+  const { z, hip, cg, meta, line } = grp.userData;
+  hip.position.set(m.hip[0], m.hip[1], z); cg.position.set(m.cg[0], m.cg[1], z); meta.position.set(m.meta[0], m.meta[1], z);
+  const pos = line.geometry.attributes.position;
+  pos.setXYZ(0, m.meta[0], m.meta[1], z); pos.setXYZ(1, m.cg[0], m.cg[1], z); pos.setXYZ(2, m.hip[0], m.hip[1], z);
+  pos.needsUpdate = true; line.computeLineDistances(); line.geometry.computeBoundingSphere();
 }
 
 export function buildRamp(gammaDeg, length = 3, width = 0.4, thick = 0.02) {
@@ -108,7 +138,7 @@ export async function applyPartAssets(walker, manifestUrl = './parts.json') {
       if (name === 'pelvis') targets.push([pelvis, null]);
       if (name === 'thigh') targets.push([legA, 'thigh'], [legB, 'thigh']);
       if (name === 'shank') targets.push([legA.userData.knee, 'shank'], [legB.userData.knee, 'shank']);
-      if (name === 'foot') targets.push([legA.userData.knee, 'foot'], [legB.userData.knee, 'foot']);
+      if (name === 'foot') targets.push([legA.userData.ankle, 'foot'], [legB.userData.ankle, 'foot']);
       for (const [parent, childName] of targets) {
         const model = gltf.scene.clone(true);
         if (cfg.mirrorForLegB && parent === legB) model.scale.z *= -1;

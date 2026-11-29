@@ -1,19 +1,27 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { defaultParams, withLegLength, findGait, swingPendulumPeriod, Runner } from './sim.js';
-import { buildWalker, poseWalker, buildRamp, applyPartAssets } from './walker.js';
+import { resonantRunnerParams, withLegLength, findGaitB, swingPendulumPeriod, RobotRunner, makeGround, bodyGeom } from './sim.js';
+import { buildWalker, poseWalker, buildRamp, applyPartAssets, buildMarkers, updateMarkers } from './walker.js';
 
 const $ = (id) => document.getElementById(id);
 
 // ---------- params & gait ----------
-let params = defaultParams();
+// ResonantRunner body: CG forward of the hip, metacenter above both (sim.js BODY_DEFAULTS).
+// Quick experiments: lab.html?cg=0.08&cgup=0.06&meta=1.8 (fractions of leg length; meta = metacenter/CG height)
+let params = resonantRunnerParams();
+{
+  const q = new URLSearchParams(location.search), num = (k) => (q.has(k) && Number.isFinite(+q.get(k)) ? +q.get(k) : null);
+  if (num('cg') !== null) params.body.cgForward = num('cg');
+  if (num('cgup') !== null) params.body.cgUp = num('cgup');
+  if (num('meta') !== null) params.body.metaRatio = num('meta');
+}
 let gait = null, lastGuess = null, lastL = params.l;
-const ui = { playing: true, speed: 0.5, knees: true, follow: true };
+const ui = { playing: true, speed: 0.5, knees: true, follow: true, markers: true };
 
 function solveGait() {
   let guess = lastGuess && Math.abs(lastL - params.l) < 1e-9 ? lastGuess : null;
-  let g = findGait(params, guess || undefined);
-  if (!g.ok && guess) g = findGait(params);
+  let g = findGaitB(params, guess || undefined);
+  if (!g.ok && guess) g = findGaitB(params);
   if (g.ok) { lastGuess = g.x; lastL = params.l; }
   gait = g;
   return g;
@@ -39,47 +47,58 @@ sun.position.set(1, 2, 1.2); sun.castShadow = true; sun.shadow.mapSize.set(1024,
 Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2 });
 scene.add(sun);
 const grid = new THREE.GridHelper(6, 60, 0x2a3a72, 0x16224a); grid.position.y = -0.6; scene.add(grid);
+// the floor the robot lands on when it runs off the ramp (desktop only; in AR it's your real floor)
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x101c3e, roughness: 1 }));
+floor.receiveShadow = true; scene.add(floor);
 
 // "world" holds ramp + walker so AR can place it as one unit
 const world = new THREE.Group(); scene.add(world);
-let ramp = null, walker = null;
+let ramp = null, walker = null, markers = null, ground = null;
 const RAMP_LEN = 2.0;
 
 function rebuild() {
   if (ramp) world.remove(ramp);
   if (walker) world.remove(walker);
-  ramp = buildRamp(params.gammaDeg, RAMP_LEN, Math.max(0.25, params.l * 0.9));
+  if (markers) world.remove(markers);
+  ground = makeGround(params.gammaDeg, RAMP_LEN);
+  ramp = buildRamp(params.gammaDeg, RAMP_LEN, Math.max(0.25, params.l * 0.9), ground.thick);
   walker = buildWalker(params.l);
-  world.add(ramp, walker);
+  markers = buildMarkers(params.l); markers.visible = ui.markers;
+  world.add(ramp, walker, markers);
   applyPartAssets(walker).then((r) => { if (r.swapped.length) toast(`Loaded real parts: ${r.swapped.join(', ')}`); });
 }
 
 // ---------- runner ----------
-let runner = null, phaseOfA = true, fellAt = 0;
+let runner = null, phaseOfA = true, fellAt = 0, snapNext = false;
+const CAM_Y = 0.75; // camera aims this far up the leg length (1 = hip)
 function restart() {
   const g = solveGait();
   rebuild();
-  const start = g.ok ? g.state : [-0.2, 2 * (params.gammaDeg * Math.PI) / 180 + 0.2, 1.0 / Math.sqrt(params.l), 0.4 / Math.sqrt(params.l)];
-  runner = new Runner(params, start);
+  const gam = (params.gammaDeg * Math.PI) / 180;
+  const start = g.ok ? g.state : [-0.2, 2 * gam + 0.2, gam, 1.0 / Math.sqrt(params.l), 0.4 / Math.sqrt(params.l), 0];
+  runner = new RobotRunner(params, start, ground, { knees: ui.knees, period: g.ok ? g.period : 0.4 * Math.sqrt(params.l / 0.25) });
   runner.onStep = () => { phaseOfA = !phaseOfA; };
   phaseOfA = true; fellAt = 0;
   // fit the camera for this leg length (desktop only)
   if (!renderer.xr.isPresenting) {
     const L = params.l;
-    controls.target.set(0, 0.45 * L, 0);
-    camera.position.set(0.6 * L, 0.9 * L, 2.6 * L);
-    grid.position.y = -Math.tan(params.gammaDeg * Math.PI / 180) * RAMP_LEN - 0.05;
+    // frame the whole robot plus its metacenter marker
+    controls.target.set(0, CAM_Y * L, 0);
+    const far = camera.aspect < 1 ? 1.6 : 1; // portrait phones: step back so the metacenter fits
+    camera.position.set(0.7 * L * far, (CAM_Y + (1.2 - CAM_Y) * far) * L, 3.3 * L * far);
   }
+  grid.position.y = ground.floorY + 0.0005; floor.position.y = ground.floorY;
   updateReadouts();
 }
 
+function setStatus(t) { $('status').textContent = t; const a = $('ar-status'); if (a) a.textContent = t; }
 function updateReadouts() {
   const g = gait;
   const half = swingPendulumPeriod(params) / 2;
   $('r-pend').textContent = `${half.toFixed(3)} s`;
   if (!g || !g.ok) {
     ['r-freq', 'r-period', 'r-res', 'r-len', 'r-rho'].forEach((id) => ($(id).textContent = '–'));
-    $('status').textContent = 'No periodic gait found for these settings: watch it fail';
+    setStatus('No periodic gait found for these settings: watch it fall');
     return;
   }
   $('r-period').textContent = `${g.period.toFixed(3)} s`;
@@ -88,9 +107,9 @@ function updateReadouts() {
   $('r-res').textContent = `${match.toFixed(0)} %`;
   $('r-len').textContent = `${(g.stepLength * 100).toFixed(1)} cm`;
   $('r-rho').textContent = g.rho.toFixed(2);
-  $('status').textContent = g.stable
+  setStatus(g.stable
     ? `Stable gait ✓ (|λ| = ${g.rho.toFixed(2)} < 1)`
-    : `Unstable period-1 gait (|λ| = ${g.rho.toFixed(2)} > 1): expect period doubling, chaos or a fall`;
+    : `Unstable period-1 gait (|λ| = ${g.rho.toFixed(2)} > 1): expect period doubling, chaos or a fall`);
 }
 
 // ---------- phase portrait ----------
@@ -118,25 +137,22 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 1 / 20);
   if (ui.playing && runner) {
     runner.advance(dt * ui.speed);
-    if (runner.fell) {
-      if (!fellAt) { fellAt = performance.now(); $('status').textContent = 'Fell! Restarting…'; }
-      else if (performance.now() - fellAt > 2000) restart();
-    }
-    // loop back to the top of the ramp
-    if (runner.foot[0] > (RAMP_LEN - 0.4) * Math.cos(params.gammaDeg * Math.PI / 180)) runner.foot = [0, 0];
+  }
+  if (runner && runner.fell) {
+    // real falls: the robot tips over as one rigid body, lands and stays down until Reset
+    const msg = runner.resting ? `Fell: ${runner.fallReason}. Press Reset to stand it back up.` : `Falling: ${runner.fallReason}…`;
+    if (fellAt !== msg) { fellAt = msg; setStatus(msg); }
   }
   if (runner && walker) {
-    const [t1, t2] = runner.s; const L = params.l;
-    const hip = [runner.foot[0] + L * Math.sin(t1), runner.foot[1] + L * Math.cos(t1)];
-    // visual knee flex on the swing leg only (compass-gait model has straight legs)
-    const T = gait && gait.ok ? gait.period : 0.4 * Math.sqrt(L / 0.25);
-    const ph = Math.min(1, runner.t / T);
-    const flex = ui.knees && !runner.fell ? 0.55 * Math.sin(Math.PI * ph) : 0;
-    const thA = phaseOfA ? t1 : t2, thB = phaseOfA ? t2 : t1;
-    poseWalker(walker, hip, thA, thB, phaseOfA ? 0 : flex, phaseOfA ? flex : 0);
+    const L = params.l;
+    const pose = runner.pose();
+    const hip = pose.hip;
+    poseWalker(walker, pose, phaseOfA);
+    if (markers) { markers.visible = ui.markers; if (ui.markers) updateMarkers(markers, runner.markers()); }
     // desktop camera follows the walker down the ramp
     if (!renderer.xr.isPresenting && ui.follow) {
-      const dx = (hip[0] - controls.target.x) * 0.08, dy = (hip[1] - 0.45 * L - controls.target.y) * 0.08;
+      const k = snapNext ? 1 : 0.08; snapNext = false;
+      const dx = (hip[0] - controls.target.x) * k, dy = (hip[1] + (CAM_Y - 1) * L - controls.target.y) * k;
       controls.target.x += dx; camera.position.x += dx; controls.target.y += dy; camera.position.y += dy;
     }
   }
@@ -167,10 +183,11 @@ bindSlider('speed', 'sval', () => ui.speed, (v) => { ui.speed = v; }, (v) => (+v
 $('speed').addEventListener('input', (e) => (ui.speed = +e.target.value));
 function togglePlay() { ui.playing = !ui.playing; $('play').textContent = $('ar-play').textContent = ui.playing ? 'Pause' : 'Play'; }
 $('play').onclick = togglePlay; $('ar-play').onclick = togglePlay;
-function push() { if (runner && !runner.fell) { runner.s[2] *= 1.12; runner.s[3] += 0.4 / Math.sqrt(params.l / 0.25); } }
+function push() { if (runner && !runner.fell) { runner.s[3] *= 1.12; runner.s[4] += 0.4 / Math.sqrt(params.l / 0.25); } }
 $('push').onclick = push; $('ar-push').onclick = push;
-$('reset').onclick = restart;
-$('knees').onchange = (e) => (ui.knees = e.target.checked);
+$('reset').onclick = restart; if ($('ar-reset')) $('ar-reset').onclick = restart;
+$('knees').onchange = (e) => { ui.knees = e.target.checked; if (runner) runner.opts.knees = ui.knees; };
+$('markers').onchange = (e) => { ui.markers = e.target.checked; $('legend').classList.toggle('off', !ui.markers); };
 function setSliders() {
   $('gamma').value = params.gammaDeg; $('gval').textContent = params.gammaDeg.toFixed(1);
   $('leglen').value = Math.round(params.l * 100); $('lval').textContent = Math.round(params.l * 100);
@@ -242,7 +259,7 @@ async function startAR() {
   });
   renderer.xr.setReferenceSpaceType('local');
   await renderer.xr.setSession(session);
-  scene.background = null; grid.visible = false; world.visible = false; placed = false;
+  scene.background = null; grid.visible = false; floor.visible = false; world.visible = false; placed = false;
   $('ar-overlay').classList.add('on'); $('ar-hint').style.display = 'flex';
   if (!reticle) {
     reticle = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.065, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2f7bff }));
@@ -255,14 +272,14 @@ async function startAR() {
     if (!reticle.visible) return;
     // put the top of the ramp at the reticle; raise the world so the ramp's lowest end sits on the surface
     const p = new THREE.Vector3().setFromMatrixPosition(reticle.matrix);
-    const drop = Math.tan(params.gammaDeg * Math.PI / 180) * RAMP_LEN;
-    world.position.set(p.x, p.y + drop + 0.02, p.z);
+    // floor of the sim = the real surface, so a robot that runs off the end lands on it
+    world.position.set(p.x, p.y - ground.floorY, p.z);
     const cam = renderer.xr.getCamera(); const yaw = Math.atan2(cam.position.x - p.x, cam.position.z - p.z);
     world.rotation.set(0, yaw + Math.PI / 2, 0); // walker walks across the user's view
     world.visible = true; placed = true; $('ar-hint').style.display = 'none';
   });
   session.addEventListener('end', () => {
-    xrHitSource = null; scene.background = bgColor; grid.visible = true; world.visible = true;
+    xrHitSource = null; scene.background = bgColor; grid.visible = true; floor.visible = true; world.visible = true;
     world.position.set(0, 0, 0); world.rotation.set(0, 0, 0); $('ar-overlay').classList.remove('on'); resize(); restart();
   });
   $('ar-exit').onclick = () => session.end();
@@ -284,4 +301,9 @@ restart();
 initAR();
 loadLessons().then(() => { if (location.hash === '#lessons') showView('lessons'); });
 if (location.hash === '#throttle') showView('throttle');
-window.__chance = { THREE, scene, camera, get walker() { return walker; }, get params() { return params; }, get gait() { return gait; }, get runner() { return runner; } };
+window.__chance = {
+  THREE, scene, camera, ui, restart, bodyGeom, snapCamera() { snapNext = true; },
+  get walker() { return walker; }, get params() { return params; }, get gait() { return gait; }, get runner() { return runner; }, get ground() { return ground; },
+  // test hook: set ramp (deg), leg (cm), mass ratio and restart
+  set(gammaDeg, legCm, ratio) { params = withLegLength({ ...params, gammaDeg }, legCm / 100); params.mh = params.m * ratio; lastGuess = null; setSliders(); restart(); },
+};
