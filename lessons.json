@@ -1,7 +1,7 @@
 {
   "version": "0.3-prototype",
   "level": "Graduate. Pitched at the depth of UWF's EEE 6734 Bipedal Walking Robots elective. Later tracks will teach each level of education (undergraduate, high school, public) in its own language and depth, so everyone is welcome.",
-  "note": "DRAFT graduate science copy for the UWF beta. Science by Johnny Godowski - Robot Science, including \"The Running Leg as Warminski Pendulum Oscillator\" and the FastRunner \"action lectures\" on the Xobotix channel.",
+  "note": "DRAFT graduate science copy for the UWF beta. Science by Johnny Godowski - Robot Science, including \"The Running Leg as Warmiński Pendulum Oscillator\" and the FastRunner \"action lectures\" on the Xobotix channel.",
   "lessons": [
     {
       "id": "L1",
@@ -83,7 +83,7 @@
         ],
         "answer": 1
       },
-      "curriculum": "The swing leg is the resonator. In Johnny Godowski - Robot Science, \"The Running Leg as Warminski Pendulum Oscillator,\" the leg is a pendulum restrained by two tendon-like springs, and amplitude, frequency and speed rise together as energy is added (see the Warminski lesson below and Lesson 5 on the lessons path)."
+      "curriculum": "The swing leg is the resonator. In Johnny Godowski - Robot Science, \"The Running Leg as Warmiński Pendulum Oscillator,\" the leg is a pendulum restrained by two tendon-like springs, and amplitude, frequency and speed rise together as energy is added (see the Warmiński lesson below and Lesson 5 on the lessons path)."
     },
     {
       "id": "L4",
@@ -114,7 +114,7 @@
     },
     {
       "id": "L5W",
-      "title": "5. The running leg as a Warminski pendulum oscillator",
+      "title": "5. The running leg as a Warmiński pendulum oscillator",
       "minutes": 40,
       "objectives": [
         "Explain how a spring above the hip (bistable) and a spring below the hip (hardening) combine",
@@ -131,7 +131,7 @@
         "prompt": "Open the Throttle tab. Step the throttle −0.05, −0.07, −0.12 and press Add/Remove energy: each setting returns to its own shell."
       },
       "quiz": {
-        "q": "In the Warminski leg model, the throttle acts as...",
+        "q": "In the Warmiński leg model, the throttle acts as...",
         "options": [
           "Extra stiffness in the IT-band spring",
           "Negative damping on the driver springs",
@@ -139,7 +139,7 @@
         ],
         "answer": 1
       },
-      "curriculum": "Source: Johnny Godowski - Robot Science, \"The Running Leg as Warminski Pendulum Oscillator\" (Figs. 46–62). Full illustrated lesson: lesson-5.html."
+      "curriculum": "Source: Johnny Godowski - Robot Science, \"The Running Leg as Warmiński Pendulum Oscillator\" (Figs. 46–62). Full illustrated lesson: lesson-5.html."
     },
     {
       "id": "L5",

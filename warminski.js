@@ -1,6 +1,6 @@
-// gnARly: the running leg as a Warminski pendulum oscillator (interactive).
+// gnARly: the running leg as a Warmiński pendulum oscillator (interactive).
 // A reduced one-degree-of-freedom teaching model with the ingredients named in
-// Johnny Godowski - Robot Science, "The Running Leg as Warminski Pendulum Oscillator":
+// Johnny Godowski - Robot Science, "The Running Leg as Warmiński Pendulum Oscillator":
 //   * IT-band spring above the hip  -> bistable switch (two attractors either side of vertical)
 //   * adductor spring below the hip -> hardening, mono-stable restraint toward the range limits
 //   * throttle = negative damping on the driver springs (adds energy)

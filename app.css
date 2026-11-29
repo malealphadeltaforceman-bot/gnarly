@@ -72,7 +72,7 @@ a.brand { color: inherit; text-decoration: none; }
 }
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 
-/* Throttle (Warminski oscillator) view */
+/* Throttle (Warmiński oscillator) view */
 #view-throttle { padding:16px; max-width:900px; margin:0 auto; }
 .wmk h2 { margin:4px 0 8px; font-size:20px; }
 .wmk .widget { background:#0b1430; border:1px solid #24356c; border-radius:18px; padding:12px; margin:12px 0; }
