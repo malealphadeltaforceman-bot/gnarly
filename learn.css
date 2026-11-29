@@ -54,7 +54,10 @@ blockquote cite { font-style:normal; color:var(--muted); font-size:13px; }
 .nav a { flex:1; }
 .gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
 .gallery figure { margin:0; }
-.gallery img { aspect-ratio: 4/3; object-fit: cover; }
+.gallery img, .gallery video { aspect-ratio: 4/3; object-fit: cover; }
+.gallery .clip { aspect-ratio: 4/3; }
+.gallery .clip button { font-size:13px; }
+.gallery .clip button .play { width:48px; height:48px; font-size:20px; }
 footer { margin-top:26px; color:var(--muted); font-size:12.5px; text-align:center; }
 .status-ok { color:#7dffb0; } .status-bad { color:#ff8a8a; }
 .device-other { display:none; }

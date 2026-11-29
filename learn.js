@@ -12,19 +12,34 @@ const isIOS = (qa.relList && qa.relList.supports && qa.relList.supports('ar')) |
 if (!isIOS) document.body.classList.add('not-ios');
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
-// ---------- clips: YouTube player loads only when tapped (keeps pages light and offline-safe) ----------
+// ---------- clips: YouTube player loads only when tapped (keeps pages light and offline-safe).
+// Gallery shorts (.clip-loop) also autoplay muted and loop once they scroll into view.
+function loadYtClip(el, { mute = false, loop = false, autoplay = true } = {}) {
+  if (!el || el.querySelector('iframe')) return;
+  const id = el.dataset.yt, s = el.dataset.start || 0, e = el.dataset.end;
+  const q = new URLSearchParams({ autoplay: autoplay ? '1' : '0', playsinline: '1', rel: '0', modestbranding: '1' });
+  if (s) q.set('start', s);
+  if (e) q.set('end', e);
+  if (mute) q.set('mute', '1');
+  if (loop) { q.set('loop', '1'); q.set('playlist', id); }
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?${q}`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true; f.title = el.dataset.title || 'Xobotix video';
+  f.setAttribute('allowfullscreen', '');
+  el.innerHTML = ''; el.appendChild(f);
+}
 $$('.clip[data-yt]').forEach((el) => {
+  const loop = el.classList.contains('clip-loop') || el.hasAttribute('data-loop');
   const b = el.querySelector('button');
-  b.addEventListener('click', () => {
-    const id = el.dataset.yt, s = el.dataset.start || 0, e = el.dataset.end;
-    const q = new URLSearchParams({ start: s, autoplay: '1', playsinline: '1', rel: '0', modestbranding: '1' });
-    if (e) q.set('end', e);
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${id}?${q}`;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.allowFullscreen = true; f.title = el.dataset.title || 'Xobotix video';
-    el.innerHTML = ''; el.appendChild(f);
-  });
+  if (b) b.addEventListener('click', () => loadYtClip(el, { mute: loop, loop, autoplay: true }));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (loop && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((ents) => {
+      if (ents.some((en) => en.isIntersecting && en.intersectionRatio >= 0.4)) { loadYtClip(el, { mute: true, loop: true, autoplay: true }); io.disconnect(); }
+    }, { threshold: [0, 0.4, 0.8] });
+    io.observe(el);
+  }
 });
 
 // ---------- canvas helper ----------
