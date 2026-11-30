@@ -196,5 +196,27 @@
       },
       "curriculum": "Reference build: the 12-inch (304.8 mm) ResonantRunner in the AR model. Weigh every printed part yourself (left and right legs should match), measure the cord's stretched and relaxed lengths, and record them with your ramp angle before filming. These measured values, not defaults, are what you enter in the Lab."
     }
+  ],
+  "roadmap": [
+    {
+      "id": "F1",
+      "title": "Coming next: Avian flapping flight",
+      "status": "coming soon",
+      "bridge": "lesson-4.html#bridge-flight",
+      "tool": "Avian Wing Emulator",
+      "price": "US$ 20",
+      "url": "https://cults3d.com/en/3d-model/various/xti-avian-wing-emulator",
+      "blurb": "How resonance, elastic storage, and morphological coordination carry from legs to flapping wings. The printable Avian Wing Emulator is the future-lesson tool. A first bridge is already in Lesson 4."
+    },
+    {
+      "id": "F2",
+      "title": "Coming next: Passive exoskeletons for rehab and industry",
+      "status": "coming soon",
+      "bridge": "lesson-6.html#bridge-exo",
+      "tool": "Passive Dynamic Exoskeleton Knee Lock",
+      "price": "US$ 20",
+      "url": "https://cults3d.com/en/3d-model/various/xti-passive-locking-exoskeleton-knee",
+      "blurb": "Stance-lock / swing-free knees, unpowered walking assist, rehabilitation orthoses, and industrial passive exoskeletons. The printable knee lock is the future-lesson tool, kin to the ResonantRunner's elastopolymer knee. A first bridge is already in Lesson 6."
+    }
   ]
 }

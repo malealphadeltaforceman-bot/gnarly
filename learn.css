@@ -84,3 +84,21 @@ body.not-ios .device-other { display:block; }
 .family li::before { content: ""; position: absolute; left: -5px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: #ff5fb8; box-shadow: 0 0 0 2px #060b1a; }
 .family li b { color: #ffd23f; }
 .family .src { font-size: 12.5px; color: var(--muted, #9aa9cf); margin-top: 10px; }
+
+/* RB-9: bridges, tool cards, references, evidence labels */
+.ev { display:inline-block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; border-radius:999px; padding:2px 8px; margin:0 4px 0 0; vertical-align:middle; }
+.ev-doc { background:#163a2a; color:#7dffb0; border:1px solid #2a6a4a; }
+.ev-prop { background:#3a2a10; color:#ffc94d; border:1px solid #7a5a20; }
+.bridge { margin: 20px 0 8px; }
+.tool-card { display:grid; grid-template-columns: 1fr; gap:12px; align-items:center; background:#0b1430; border:1px solid #24356c; border-radius:18px; padding:12px; margin:14px 0; }
+.tool-card img { width:100%; height:auto; max-height:280px; object-fit:contain; border-radius:12px; background:#070d22; }
+.tool-card h3 { margin:4px 0 6px; font-size:18px; }
+.tool-card .price { color:#ffc94d; font-weight:700; font-size:14px; margin:8px 0; }
+.tool-card p { margin:6px 0; }
+@media (min-width: 700px) {
+  .tool-card { grid-template-columns: 200px 1fr; }
+  .tool-card img { max-height:220px; }
+}
+.refs { margin:8px 0 0; padding-left:20px; font-size:13.5px; color:#cfd9f7; }
+.refs li { margin:5px 0; }
+.coming-next .lede-s { color:#9aa9cf; font-size:14.5px; margin:0 0 10px; }

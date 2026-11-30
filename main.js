@@ -233,6 +233,14 @@ async function loadLessons() {
     };
     list.appendChild(c);
   }
+  if (data.roadmap && data.roadmap.length) {
+    const r = document.createElement('div');
+    r.className = 'card coming-lab';
+    r.innerHTML = `<h2>Coming next</h2>` + data.roadmap.map((F) =>
+      `<div class="tool-mini"><h3>${F.title}</h3><p>${F.blurb}</p><p class="muted">${F.tool} · ${F.price} · <a href="${F.bridge}">Open the bridge</a> · <a href="${F.url}" target="_blank" rel="noopener">Cults3D</a></p></div>`
+    ).join('');
+    list.appendChild(r);
+  }
 }
 
 // ---------- AR (WebXR, Android Chrome + ARCore) ----------
