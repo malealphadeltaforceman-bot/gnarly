@@ -267,6 +267,12 @@ export const BODY_DEFAULTS = {
   metaDamping: 0.7,      // damping ratio of the GRF-through-M righting motion
 };
 
+// Teaching estimate: gravitational potential given up over one step on the slope.
+export function potentialPerStep(p, stepLength) {
+  const M = p.mh + 2 * p.m;
+  return M * G * stepLength * Math.sin((p.gammaDeg * Math.PI) / 180);
+}
+
 export function resonantRunnerParams() { return { ...defaultParams(), body: { ...BODY_DEFAULTS } }; }
 
 export function bodyGeom(p) {
@@ -522,13 +528,14 @@ export function makeGround(gammaDeg, rampLen = 2.0, start = 0.3, thick = 0.02) {
 // pin at the sole and lies flat on whatever it touches (along the ramp while
 // walking). Deck box spans DECK.x forward/back of the axle, DECK.y0..y1 above it.
 export const SHAPE = { padHalf: 0.09, padThick: 0.03, deckX: 0.11, deckY0: 0.015, deckY1: 0.105, kneeMax: 1.3 };
+export function padHalfOf(p) { return (p && p.padHalf != null) ? p.padHalf : SHAPE.padHalf; }
 const rotCW = (v, a) => [v[0] * Math.cos(a) + v[1] * Math.sin(a), -v[0] * Math.sin(a) + v[1] * Math.cos(a)];
 const add = (u, v) => [u[0] + v[0], u[1] + v[1]];
 const scl = (u, k) => [u[0] * k, u[1] * k];
 
 // pose = {hip, deck (pitch, cw), legs:[{th, flex, pad}], meta, cg}
 // returns named world points of the robot's outline
-export function posePoints(pose, l, bg) {
+export function posePoints(pose, l, bg, padHalf = SHAPE.padHalf) {
   const pts = [];
   const H = pose.hip; pts.push(['hip', H]);
   const deckPt = (dx, dy) => add(H, rotCW([dx, dy], pose.deck));
@@ -540,7 +547,7 @@ export function posePoints(pose, l, bg) {
     pts.push([`knee${i}`, K], [`thigh${i}`, scl(add(H, K), 0.5)], [`shank${i}`, scl(add(K, S), 0.5)], [`sole${i}`, S]);
     const u = [Math.cos(g.pad), -Math.sin(g.pad)], n = [Math.sin(g.pad), Math.cos(g.pad)];
     for (const k of [-1, 1]) {
-      const c = add(S, scl(u, k * SHAPE.padHalf * l));
+      const c = add(S, scl(u, k * padHalf * l));
       pts.push([`pad${i}`, c], [`padtop${i}`, add(c, scl(n, SHAPE.padThick * l))]);
     }
   });
@@ -583,7 +590,7 @@ export class RobotRunner {
       legs: R.pose0.legs.map((g) => ({ th: g.th - a, flex: g.flex, pad: g.pad - a })),
     };
   }
-  points() { return posePoints(this.pose(), this.p.l, this.bg); }
+  points() { return posePoints(this.pose(), this.p.l, this.bg, padHalfOf(this.p)); }
   markers() {
     const P = this.pose();
     const cg = add(P.hip, rotCW([this.bg.cf, this.bg.cu], P.deck));
@@ -597,7 +604,7 @@ export class RobotRunner {
   }
   clearance() { let m = Infinity; for (const [name, P] of this.points()) if (name !== 'cg') m = Math.min(m, this.ground.clearance(P)); return m; }
   swingClear(s, flex) {
-    const pts = posePoints(this.walkPose(s, flex), this.p.l, null);
+    const pts = posePoints(this.walkPose(s, flex), this.p.l, null, padHalfOf(this.p));
     let m = Infinity; for (const [n, P] of pts) if (n === 'pad1' || n === 'sole1' || n === 'shank1') m = Math.min(m, this.ground.clearance(P));
     return m;
   }
@@ -654,7 +661,7 @@ export class RobotRunner {
     const pose0 = this.walkPose(s, this.flex);
     const P = pointsB(p, s);
     // masses: legs at their knees (a = b = l/2), deck at its CG; velocities from the dynamics
-    const pts = posePoints(pose0, l, bg); const get = (nm) => pts.find((q) => q[0] === nm)[1];
+    const pts = posePoints(pose0, l, bg, padHalfOf(p)); const get = (nm) => pts.find((q) => q[0] === nm)[1];
     const F = this.foot;
     const mass = [
       { m: p.m, r: get('knee0'), v: P.pts[0].v },

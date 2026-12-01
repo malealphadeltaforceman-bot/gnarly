@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { resonantRunnerParams, withLegLength, findGaitB, swingPendulumPeriod, RobotRunner, makeGround, bodyGeom } from './sim.js';
-import { buildWalker, poseWalker, buildRamp, applyPartAssets, buildMarkers, updateMarkers, buildMarkerLabels, updateMarkerLabels } from './walker.js';
+import { resonantRunnerParams, withLegLength, findGaitB, swingPendulumPeriod, RobotRunner, makeGround, bodyGeom, potentialPerStep, padHalfOf, SHAPE } from './sim.js';
+import { buildWalker, poseWalker, buildRamp, applyPartAssets, buildMarkers, updateMarkers, buildMarkerLabels, updateMarkerLabels, ghostifyWalker } from './walker.js';
+import { mountLabPlus } from './plus/lab-plus.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -63,7 +64,7 @@ function rebuild() {
   if (markers) world.remove(markers);
   ground = makeGround(params.gammaDeg, RAMP_LEN);
   ramp = buildRamp(params.gammaDeg, RAMP_LEN, Math.max(0.25, params.l * 0.9), ground.thick);
-  walker = buildWalker(params.l);
+  walker = buildWalker(params.l, params);
   markers = buildMarkers(params.l); markers.visible = ui.markers;
   world.add(ramp, walker, markers);
   applyPartAssets(walker).then((r) => { if (r.swapped.length) toast(`Loaded real parts: ${r.swapped.join(', ')}`); });
@@ -90,6 +91,7 @@ function restart() {
   }
   grid.position.y = ground.floorY + 0.0005; floor.position.y = ground.floorY;
   updateReadouts();
+  if (window.__labPlus) window.__labPlus.onRestart();
 }
 
 function setStatus(t) { $('status').textContent = t; const a = $('ar-status'); if (a) a.textContent = t; }
@@ -164,6 +166,7 @@ function frame() {
   if (!renderer.xr.isPresenting) { controls.update(); drawPhase(); }
   else updateAR();
   if (markers) updateMarkerLabels(markerLabels, markers, camera, canvas, renderer.xr.isPresenting);
+  if (window.__labPlus) window.__labPlus.tick();
   renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(frame);
@@ -322,3 +325,19 @@ window.__chance = {
   // test hook: set ramp (deg), leg (cm), mass ratio and restart
   set(gammaDeg, legCm, ratio) { params = withLegLength({ ...params, gammaDeg }, legCm / 100); params.mh = params.m * ratio; lastGuess = null; setSliders(); restart(); },
 };
+window.__labPlus = mountLabPlus({
+  THREE, scene, world, camera, renderer, controls, showView,
+  getParams: () => params,
+  setParams: (p) => { params = p; },
+  setLastGuess: (g) => { lastGuess = g; },
+  getRunner: () => runner,
+  getWalker: () => walker,
+  getGait: () => gait,
+  getUi: () => ui,
+  getGround: () => ground,
+  getPhaseOfA: () => phaseOfA,
+  restart, rebuild, setSliders, updateReadouts,
+  buildWalker, poseWalker, buildRamp, ghostifyWalker,
+  makeGround, findGaitB, withLegLength, resonantRunnerParams, bodyGeom, RobotRunner, potentialPerStep, padHalfOf, SHAPE, RAMP_LEN,
+});
+if (location.hash === '#resonance') showView('resonance');

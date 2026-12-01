@@ -9,7 +9,7 @@ function mat(c, opts = {}) { return new THREE.MeshStandardMaterial({ color: c, r
 
 // One leg = hip pivot group -> thigh -> knee group -> shank -> foot.
 // Pivot at the hip; leg hangs along -Y; total length = l.
-function makeLeg(l, side) {
+function makeLeg(l, side, padHalf = SHAPE.padHalf) {
   const hip = new THREE.Group(); hip.name = `leg_${side}`;
   const w = l * 0.09, d = l * 0.06;
   const thigh = new THREE.Mesh(new THREE.BoxGeometry(w, l / 2, d), mat(COLORS.leg));
@@ -22,7 +22,7 @@ function makeLeg(l, side) {
   shank.position.y = -sh / 2; shank.name = 'shank'; shank.castShadow = true;
   // foot pad on an ankle pin at the sole: lies flat on the ramp (matches sim.js SHAPE)
   const ankle = new THREE.Group(); ankle.position.y = -l / 2; ankle.name = `ankle_${side}`;
-  const foot = new THREE.Mesh(new THREE.BoxGeometry(2 * SHAPE.padHalf * l, pt, d * 1.8), mat(COLORS.foot));
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(2 * padHalf * l, pt, d * 1.8), mat(COLORS.foot));
   foot.position.y = pt / 2; foot.name = 'foot'; foot.castShadow = true;
   ankle.add(foot);
   knee.add(kneeCap, shank, ankle);
@@ -31,7 +31,8 @@ function makeLeg(l, side) {
   return hip;
 }
 
-export function buildWalker(l = 0.25) {
+export function buildWalker(l = 0.25, p = null) {
+  const padHalf = (p && p.padHalf != null) ? p.padHalf : SHAPE.padHalf;
   const root = new THREE.Group(); root.name = 'ResonantRunner';
   const hipAxle = new THREE.Group(); hipAxle.name = 'hip'; root.add(hipAxle);
   const half = l * 0.16; // lateral half-spacing of legs
@@ -45,8 +46,8 @@ export function buildWalker(l = 0.25) {
   pelvis.add(bar, sideA, sideB, axle);
   pelvis.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   hipAxle.add(pelvis);
-  const legA = makeLeg(l, 'A'); legA.position.z = half;
-  const legB = makeLeg(l, 'B'); legB.position.z = -half;
+  const legA = makeLeg(l, 'A', padHalf); legA.position.z = half;
+  const legB = makeLeg(l, 'B', padHalf); legB.position.z = -half;
   hipAxle.add(legA, legB);
   // elastic "bungee" cords (visual): pelvis to each knee
   const cordMat = new THREE.LineBasicMaterial({ color: COLORS.cord });
@@ -218,4 +219,19 @@ export async function applyPartAssets(walker, manifestUrl = './parts.json') {
     } catch (e) { console.warn('asset swap failed for', name, e); }
   }
   return { swapped };
+}
+
+// Translucent copy for the what-if ghost (same geometry, offset in Z by the caller).
+export function ghostifyWalker(root, opacity = 0.38) {
+  root.name = 'ghost-walker';
+  root.traverse((o) => {
+    if (!o.isMesh || !o.material) return;
+    o.material = o.material.clone();
+    o.material.transparent = true;
+    o.material.opacity = opacity;
+    o.material.depthWrite = false;
+    o.castShadow = false;
+    o.receiveShadow = false;
+  });
+  return root;
 }
