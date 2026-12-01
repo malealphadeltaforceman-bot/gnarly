@@ -755,7 +755,9 @@ function mountResonance(api) {
   btn.className = 'tab';
   btn.dataset.view = 'resonance';
   btn.textContent = 'Resonance';
-  nav.appendChild(btn);
+  const about = nav.querySelector('[data-view="about"]');
+  if (about) nav.insertBefore(btn, about);
+  else nav.appendChild(btn);
   const sec = el(`<section id="view-resonance" class="view">
     <h2>Resonance thread</h2>
     <p class="muted">One spring–mass oscillator, then the same numbers mapped onto a leg swing, a wing stroke, and a knee lock. Natural frequency ω₀ = √(k/m). This panel is a teaching model. The wing and knee maps are analogies to the Avian Wing Emulator and the passive exoskeleton knee-lock bridges, not flight tests or clinical results.</p>
