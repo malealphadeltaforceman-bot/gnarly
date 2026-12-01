@@ -122,3 +122,25 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 
 .coming-lab h2 { margin-top: 8px; }
 .coming-lab .tool-mini { margin-top: 10px; }
+
+/* RB-11: floating CG / HIP / MC labels over the lab walker */
+.marker-labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:3; }
+.marker-label {
+  position:absolute; left:0; top:0;
+  font: 700 12px/1.15 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.06em;
+  background: rgba(5,10,24,0.82);
+  border-radius: 4px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #000;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #fff;
+}
+.marker-label[data-for="cg"] { color:#ffd23f; border-color:#ffd23f; }
+.marker-label[data-for="hip"] { color:#fff; border-color:#ffffff; }
+.marker-label[data-for="meta"] { color:#ff4fa8; border-color:#ff4fa8; }
+@media (max-width: 900px) {
+  .marker-label { font-size: 13px; padding: 3px 7px; }
+}

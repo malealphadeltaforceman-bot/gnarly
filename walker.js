@@ -119,6 +119,51 @@ export function updateMarkers(grp, m) {
   });
 }
 
+
+// Floating CG / HIP / MC labels: HTML overlays that hover above the markers and
+// follow them each frame (screen-projected, so they stay sharp on phone and desktop).
+const _labPos = new THREE.Vector3();
+export function buildMarkerLabels(canvas) {
+  const host = canvas.parentElement;
+  const old = host.querySelector('.marker-labels');
+  if (old) old.remove();
+  const layer = document.createElement('div');
+  layer.className = 'marker-labels';
+  layer.setAttribute('aria-hidden', 'true');
+  const make = (key, text) => {
+    const s = document.createElement('span');
+    s.className = 'marker-label';
+    s.dataset.for = key;
+    s.textContent = text;
+    layer.appendChild(s);
+    return s;
+  };
+  host.appendChild(layer);
+  return { layer, hip: make('hip', 'HIP'), cg: make('cg', 'CG'), meta: make('meta', 'MC') };
+}
+export function updateMarkerLabels(labels, grp, camera, canvas, xrPresenting) {
+  if (!labels) return;
+  const show = !!(grp && grp.visible) && !xrPresenting;
+  labels.layer.style.display = show ? '' : 'none';
+  if (!show) return;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const place = (el, obj) => {
+    obj.getWorldPosition(_labPos);
+    const r = (obj.geometry && obj.geometry.parameters && obj.geometry.parameters.radius) || 0.01;
+    _labPos.y += r * 2.2;
+    _labPos.project(camera);
+    if (_labPos.z < -1 || _labPos.z > 1) { el.style.visibility = 'hidden'; return; }
+    const x = (_labPos.x * 0.5 + 0.5) * w;
+    const y = (-_labPos.y * 0.5 + 0.5) * h;
+    if (x < -40 || x > w + 40 || y < -20 || y > h + 20) { el.style.visibility = 'hidden'; return; }
+    el.style.visibility = 'visible';
+    el.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-115%)';
+  };
+  place(labels.hip, grp.userData.hip);
+  place(labels.cg, grp.userData.cg);
+  place(labels.meta, grp.userData.meta);
+}
+
 export function buildRamp(gammaDeg, length = 3, width = 0.4, thick = 0.02) {
   const g = (gammaDeg * Math.PI) / 180;
   const grp = new THREE.Group(); grp.name = 'ramp';

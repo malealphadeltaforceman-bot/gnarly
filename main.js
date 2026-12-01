@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 import { resonantRunnerParams, withLegLength, findGaitB, swingPendulumPeriod, RobotRunner, makeGround, bodyGeom } from './sim.js';
-import { buildWalker, poseWalker, buildRamp, applyPartAssets, buildMarkers, updateMarkers } from './walker.js';
+import { buildWalker, poseWalker, buildRamp, applyPartAssets, buildMarkers, updateMarkers, buildMarkerLabels, updateMarkerLabels } from './walker.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -29,6 +29,7 @@ function solveGait() {
 
 // ---------- three.js scene ----------
 const canvas = $('three');
+const markerLabels = buildMarkerLabels(canvas);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
@@ -162,6 +163,7 @@ function frame() {
   }
   if (!renderer.xr.isPresenting) { controls.update(); drawPhase(); }
   else updateAR();
+  if (markers) updateMarkerLabels(markerLabels, markers, camera, canvas, renderer.xr.isPresenting);
   renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(frame);
