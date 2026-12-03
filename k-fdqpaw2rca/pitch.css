@@ -24,7 +24,6 @@ h3 { font-size:17px; margin:4px 0 6px; }
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 16px; border-radius:14px; font-weight:700; font-size:15px; text-decoration:none; color:#fff; background:var(--blue); border:0; cursor:pointer; font-family:inherit; }
 .btn.alt { background:#18224a; border:1px solid #2a3a72; font-weight:600; }
 .btn.mag { background:var(--mag); }
-.ph { display:inline; background:#3a2a10; color:var(--gold); border:1px dashed #7a5a20; border-radius:8px; padding:1px 7px; font-weight:700; font-size:.92em; }
 .ev { display:inline-block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; border-radius:999px; padding:2px 8px; margin:0 4px 0 0; vertical-align:middle; }
 .ev-doc { background:#163a2a; color:#7dffb0; border:1px solid #2a6a4a; }
 .ev-prop { background:#3a2a10; color:#ffc94d; border:1px solid #7a5a20; }

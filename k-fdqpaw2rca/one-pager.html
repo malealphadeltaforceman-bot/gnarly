@@ -1,27 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>gnARly · one-page leave-behind</title><meta name="robots" content="noindex"><meta name="theme-color" content="#060b1a">
+<title>gnARly · one-page leave-behind</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060b1a">
 <link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="pitch.css">
 <style>
 @page { size: Letter; margin: 0; }
 html, body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.page { max-width:8.5in; margin:0 auto; padding:.32in .42in .2in; background:var(--bg); }
+.page { max-width:8.5in; margin:0 auto; padding:.26in .4in .1in; background:var(--bg); }
 .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
 .hd h1 { font-size:28px; margin:4px 0 4px; }
 .hd .lede { font-size:14.5px; margin:0; }
 .qrb { text-align:center; flex:0 0 auto; }
 .qrb img { width:92px; height:92px; background:#fff; border-radius:8px; padding:4px; display:block; }
 .qrb small { color:var(--muted); font-size:10px; }
-.hero { display:grid; grid-template-columns:1.25fr 1fr; gap:12px; margin:12px 0 6px; }
-.hero img { width:100%; height:138px; object-fit:cover; object-position:left top; border-radius:12px; border:1px solid var(--line); display:block; }
+.hero { display:grid; grid-template-columns:1.25fr 1fr; gap:12px; margin:8px 0 4px; }
+.hero img { width:100%; height:112px; object-fit:cover; object-position:left top; border-radius:12px; border:1px solid var(--line); display:block; }
 .cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.bx { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 12px; font-size:11.6px; line-height:1.38; }
+.bx { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 12px; font-size:11.2px; line-height:1.34; }
 .bx h3 { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 4px; }
 .bx ul { margin:0; padding-left:16px; } .bx li { margin:1px 0; } .bx p { margin:0 0 3px; }
 .full { grid-column:1 / -1; }
 .honest { font-size:11.5px; color:var(--muted); border-left:3px solid var(--gold); padding-left:8px; margin:8px 0 4px; }
 .ft { display:flex; justify-content:space-between; gap:10px; font-size:10.5px; color:var(--muted); margin-top:6px; }
-.ph { font-size:11px; }
+.fn { color:var(--muted); font-size:10px; }
 @media (max-width:640px) { .hero, .cols { grid-template-columns:1fr; } .hd { flex-direction:column; } .page { padding:16px; } }
 @media print { .noprint { display:none; } }
 </style></head><body>
@@ -37,17 +37,17 @@ html, body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   </div>
   <div class="hero"><img src="img/lab-walker.jpg" alt="Walker Lab with CG, HIP and MC labels" style="object-position:35% 30%"><img src="img/lab-map.jpg" alt="3D stability map of |λ|"></div>
   <div class="cols">
-    <div class="bx"><h3>The problem</h3><p>Robotics is usually taught motor-first and code-first. The mechanics that make a machine stable (springs, pendulums, geometry) stay abstract, and legged hardware is costly and fragile.</p></div>
+    <div class="bx"><h3>The problem</h3><p>Robotics is usually taught motor-first and code-first. The mechanics that make a machine stable (springs, pendulums, geometry) stay abstract, and legged hardware is costly and fragile.</p><p><b>Markets:</b> educational robots US$ 2.32B → 5.44B, 2025–30 (<a class="fn" href="https://www.thebusinessresearchcompany.com/report/educational-robot-global-market-report" target="_blank" rel="noopener">The Business Research Company, 2026</a>) · AR/VR in education US$ 2.9B → 14.2B, 2022–28 (<a class="fn" href="https://www.globenewswire.com/news-release/2025/08/26/3138942/0/en/global-augmented-and-virtual-reality-in-education-market-forecast-to-hit-14-2-billion-by-2028.html" target="_blank" rel="noopener">MarketsandMarkets, 2025</a>) · exoskeletons US$ 850M → 2.2B, 2025–30 (<a class="fn" href="https://www.abiresearch.com/news-resources/chart-data/exoskeleton-market-forecast-size-outlook" target="_blank" rel="noopener">ABI Research, 2025</a>) · 616,831 US full-time engineering undergrads (<a class="fn" href="https://ira.asee.org/wp-content/uploads/2024/12/Engineering-Engineering-Technology-By-the-Numbers-2023-1-combined.pdf" target="_blank" rel="noopener">ASEE, By the Numbers 2023 (pub. 2024)</a>).</p></div>
     <div class="bx"><h3>The science</h3><ul><li><b>Passive dynamics:</b> the slope repays the energy each step loses.</li><li><b>Resonance:</b> step time locks to the leg's natural swing.</li><li><b>CG · HIP · MC:</b> a metacenter above the CG makes a restoring moment.</li><li><b>Floquet |λ|:</b> under 1, a push dies out (1-step and 2-step).</li></ul></div>
-    <div class="bx"><h3>In the live lab (v0.8.1)</h3><ul><li>CG, HIP, MC labels · real falls · no clipping</li><li>3D stability map of |λ| over CG × slope</li><li>Ghost what-if replays from the same state</li><li>Built-in, rule-based Lab Guide (not a cloud AI)</li><li>Resonance tab: one oscillator → leg, wing, knee</li><li>Design + challenges, local leaderboard · Shared lab (beta)</li><li>AR on iPhone/iPad and ARCore Android, no install</li></ul></div>
-    <div class="bx"><h3>Curriculum</h3><p><b>Walking, Lessons 1–6:</b> resonance → rimless wheel → compass gait &amp; stability → biology → Warmiński oscillator → build your ResonantRunner.</p><p><b>Future lessons:</b> flapping flight · passive exoskeletons for rehab, industry and enhanced abilities.</p><p>The family tree traces the Xobotix resonance-robotics lineage.</p></div>
-    <div class="bx"><h3>Editions</h3><p><b>UWF:</b> EEE 6734 pilot edition.</p><p><b>Proposed companion modules:</b> UM EECS/ROB 464 and UF EML 6281. These are independent prototypes, not official or endorsed course material.</p></div>
+    <div class="bx"><h3>In the live lab (v0.8.1)</h3><ul><li>CG, HIP, MC labels · real falls · no clipping</li><li>3D stability map of |λ| over CG × slope</li><li>Ghost what-if replays · rule-based Lab Guide (not a cloud AI)</li><li>Resonance tab · Design + challenges · Shared lab (beta)</li><li>AR on iPhone/iPad and ARCore Android, no install</li></ul></div>
+    <div class="bx"><h3>Curriculum</h3><p><b>Walking, Lessons 1–6:</b> resonance → rimless wheel → compass gait &amp; stability → biology → Warmiński oscillator → build your ResonantRunner.</p><p><b>Future lessons:</b> flapping flight · passive exoskeletons for rehab, industry and enhanced abilities.</p></div>
+    <div class="bx"><h3>Editions</h3><p><b>UWF:</b> EEE 6734 pilot edition built; pilot scheduling in progress.</p><p><b>Proposed companion modules:</b> UM EECS/ROB 464 and UF EML 6281. These are independent prototypes, not official or endorsed course material.</p></div>
     <div class="bx"><h3>Physical kit · Cults3D, US$ 20 each</h3><p>ResonantRunner · Avian Wing Emulator · Passive Dynamic Exoskeleton Knee Lock.<br>cults3d.com/en/users/ChanceRobotics</p></div>
     <div class="bx full"><h3>Roadmap · next, hardware-dependent</h3><p>Digital twin from a phone video of a real walker · physics overlays on the real robot · hardware-verified cross-school challenges · a pooled research gait dataset · design-to-print.</p></div>
     <div class="bx"><h3>Team</h3><p><b>David Patchanian</b>, owner, Chance Robotics × Mirai Productions LLC, Pensacola FL. Builder.</p><p><b>Johnny Godowski - Robot Science</b>, science lead.</p></div>
-    <div class="bx"><h3>The ask</h3><p><span class="ph">PLACEHOLDER: amount · use of funds · milestones</span></p><p>Contact: <span class="ph">PLACEHOLDER: David's email / phone</span></p></div>
+    <div class="bx"><h3>The ask</h3><p><b>Proposed: US$ 1.5M seed</b>, about 18 months. Robot builds &amp; tooling 25% · app &amp; AR 22% · science content 15% · pilots 12% · ops &amp; reserve 12% · 1,000-kit run 8% · IP 6%.</p><p>Milestones: UWF pilot + first gait data Q2 2027 · robots built + kit run Q3 2027 · flight and exo lessons + 3–5 pilots by Q1 2028.</p><p>Contact: David Patchanian, Chance Robotics · <a href="https://www.linkedin.com/in/dmpatchanian8" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cults3d.com/en/users/ChanceRobotics" target="_blank" rel="noopener">Cults3D store</a></p></div>
   </div>
-  <p class="honest">Honest status: the simulator is a teaching model (planar compass gait with the ResonantRunner's CG/HIP/MC layout), not a full model of the printed machine. Hardware data is still to come. Market figures are left out until we can cite a source for each.</p>
+  <p class="honest">Honest status: the simulator is a teaching model (planar compass gait with the ResonantRunner's CG/HIP/MC layout), not a full model of the printed machine. Hardware data is still to come. Market figures are cited third-party estimates; the ask and prices are proposals.</p>
   <div class="ft"><span>malealphadeltaforceman-bot.github.io/gnarly</span><span>Science by Johnny Godowski - Robot Science · Built by David Patchanian</span></div>
 </div>
 </body></html>

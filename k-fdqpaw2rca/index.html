@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>gnARly · investor &amp; demo deck</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="gnARly investor and demo deck: an AR STEM lab built around the ResonantRunner, a passive dynamic walker. Built by David Patchanian. Science by Johnny Godowski - Robot Science.">
 <meta name="theme-color" content="#060b1a">
 <link rel="icon" href="../icon-192.png">
@@ -54,6 +54,12 @@
   @media (max-width:560px) { .bar .wm, .bar .hint { display:none; } }
   .bar .hint { color:var(--muted); font-size:12px; }
   .notes { display:none; }
+  .fn { font-size:11.5px; color:var(--muted); }
+  .stats { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:14px; }
+  .stats div { background:rgba(14,24,51,.88); border:1px solid #2a3a72; border-radius:14px; padding:10px 12px; }
+  .stats b { display:block; font-size:clamp(20px,2.4vw,28px); color:#fff; line-height:1.1; }
+  .stats span { display:block; font-size:13px; color:#cfd9f7; margin:2px 0; }
+  .uof { width:100%; font-size:14px; } .uof td { padding:4px 6px; border-bottom:1px solid var(--line); } .uof td:last-child { text-align:right; color:var(--gold); font-weight:700; white-space:nowrap; }
   body.show-notes .deck { bottom:calc(52px + 34vh); }
   #notes { display:none; position:fixed; left:0; right:0; bottom:52px; height:34vh; overflow:auto; background:#0e1833; border-top:2px solid var(--mag); padding:12px 18px; font-size:16px; line-height:1.5; z-index:4; }
   body.show-notes #notes { display:block; }
@@ -90,9 +96,15 @@
       <div class="tile"><b class="t">Disconnected</b><p>The simulation, the lecture and the real machine sit in different places, and the loop from "predict" to "test" seldom closes.</p></div>
       <div class="tile"><b class="t">Motor-first</b><p>Control code gets the attention. Energy-saving mechanical design (springs, pendulums, geometry) gets very little.</p></div>
     </div>
-    <p class="honest">Market size and adoption figures: <span class="ph">PLACEHOLDER: Johnny/David to add, each with a cited source URL</span></p>
+    <div class="stats">
+      <div><b>US$ 2.32B → 5.44B</b><span>Educational robots, 2025 → 2030 (18.6% CAGR)</span><a class="fn" href="https://www.thebusinessresearchcompany.com/report/educational-robot-global-market-report" target="_blank" rel="noopener">The Business Research Company, 2026</a></div>
+      <div><b>US$ 2.9B → 14.2B</b><span>AR &amp; VR in education, 2022 → 2028 (29.6% CAGR)</span><a class="fn" href="https://www.globenewswire.com/news-release/2025/08/26/3138942/0/en/global-augmented-and-virtual-reality-in-education-market-forecast-to-hit-14-2-billion-by-2028.html" target="_blank" rel="noopener">MarketsandMarkets, 2025</a></div>
+      <div><b>US$ 850M → 2.2B</b><span>Exoskeletons, 2025 → 2030 (21.4% CAGR)</span><a class="fn" href="https://www.abiresearch.com/news-resources/chart-data/exoskeleton-market-forecast-size-outlook" target="_blank" rel="noopener">ABI Research, 2025</a></div>
+      <div><b>616,831</b><span>US full-time engineering undergrads, Fall 2023; 123,635 in mechanical</span><a class="fn" href="https://ira.asee.org/wp-content/uploads/2024/12/Engineering-Engineering-Technology-By-the-Numbers-2023-1-combined.pdf" target="_blank" rel="noopener">ASEE, By the Numbers 2023 (pub. 2024)</a></div>
+    </div>
+    <p class="honest">Beachhead: university dynamics and robotics courses, where gnARly and the Robot Science hardware already fit. From there we expand into STEM kits and exoskeleton R&amp;D partnerships. Market reports differ in scope; these are third-party estimates, not our revenue.</p>
   </div>
-  <aside class="notes"><p>Keep this short. It's about lived teaching pain, not numbers.</p><p>Johnny: give one example from your own teaching or research of students not seeing why a walker is stable.</p><p>Don't quote a market figure unless it's on the slide with its source.</p></aside>
+  <aside class="notes"><p>Keep this short. It's about lived teaching pain, not numbers.</p><p>Johnny: give one example from your own teaching or research of students not seeing why a walker is stable.</p><p>Quote only the four figures on the slide, each with its source. If asked about other estimates: reports differ in scope, so we cite the ones named here.</p></aside>
 </section>
 
 <!-- 3 SOLUTION -->
@@ -195,11 +207,11 @@
     <div class="kicker">Editions &amp; pilots</div>
     <h2>One core, course-specific editions.</h2>
     <div class="tiles">
-      <div class="tile"><b class="t">UWF edition</b><p>Pilot edition built for EEE 6734 graduate students at the University of West Florida (proposed first pilot).</p><p><a href="../" target="_blank" rel="noopener">malealphadeltaforceman-bot.github.io/gnarly</a></p></div>
+      <div class="tile"><b class="t">UWF edition</b><p>UWF EEE 6734 pilot edition built; pilot scheduling in progress.</p><p><a href="../" target="_blank" rel="noopener">malealphadeltaforceman-bot.github.io/gnarly</a></p></div>
       <div class="tile"><b class="t">Michigan · proposed</b><p>A proposed companion module for EECS/ROB 464 Hands-On Robotics: print, simulate, compare step timing.</p><p><a href="https://malealphadeltaforceman-bot.github.io/gnarly-umich/" target="_blank" rel="noopener">gnarly-umich</a></p></div>
       <div class="tile"><b class="t">Florida · proposed</b><p>A proposed companion module for EML 6281 Geometry of Mechanisms and Robots I.</p><p><a href="https://malealphadeltaforceman-bot.github.io/gnarly-uf/" target="_blank" rel="noopener">gnarly-uf</a></p></div>
     </div>
-    <p class="honest">Michigan and Florida are proposed companion modules only: independent educational prototypes, not official university course material and not endorsed by either university. Pilot status and dates: <span class="ph">PLACEHOLDER: David to confirm</span></p>
+    <p class="honest">Michigan and Florida are proposed companion modules only: independent educational prototypes, not official university course material and not endorsed by either university. UWF EEE 6734 pilot edition built; pilot scheduling in progress.</p>
   </div>
   <aside class="notes"><p>Same engine, retitled per course. That's the scaling story: a new edition is content and framing work, not a rebuild.</p><p>Never imply a university has signed on. Use "proposed companion module" word for word.</p></aside>
 </section>
@@ -214,7 +226,7 @@
       <div class="tile"><img src="../avian-wing-emulator.jpg" alt="Avian Wing Emulator" loading="lazy"><b class="t">Avian Wing Emulator</b><p>A printable flapping linkage for the future flight lesson.</p><p><a href="https://cults3d.com/en/3d-model/various/xti-avian-wing-emulator" target="_blank" rel="noopener">Avian Wing Emulator on Cults3D</a></p></div>
       <div class="tile"><img src="../xoprk-knee.jpg" alt="Passive Dynamic Exoskeleton Knee Lock" style="object-position:center" loading="lazy"><b class="t">Exoskeleton Knee Lock</b><p>A stance-lock / swing-free knee, the wearable cousin of the walker's knee.</p><p><a href="https://cults3d.com/en/3d-model/various/xti-passive-locking-exoskeleton-knee" target="_blank" rel="noopener">Passive Dynamic Exoskeleton Knee Lock on Cults3D</a></p></div>
     </div>
-    <p class="honest">Store: <a href="https://cults3d.com/en/users/ChanceRobotics" target="_blank" rel="noopener">cults3d.com/en/users/ChanceRobotics</a>. Sales to date: <span class="ph">PLACEHOLDER: David, only if you choose to share</span></p>
+    <p class="honest">Store: <a href="https://cults3d.com/en/users/ChanceRobotics" target="_blank" rel="noopener">cults3d.com/en/users/ChanceRobotics</a>. All three models are on sale today as US$ 20 print files.</p>
   </div>
   <aside class="notes"><p>This closes the loop: predict in the lab, print for about the cost of filament plus the US$ 20 files, then test on a real ramp.</p><p>Lesson 6 is the build-and-validate lesson.</p></aside>
 </section>
@@ -227,13 +239,13 @@
     <p><span class="ev ev-doc">Shipped · v0.8.1</span> Walker Lab with CG/HIP/MC, real falls, stability map, ghost what-if, Lab Guide, Resonance thread, Shared lab (beta), Design + challenges, Lessons 1–6, AR, three editions.</p>
     <p><span class="ev ev-prop">Next · needs hardware</span></p>
     <div class="road">
-      <div><b>Digital twin from a phone video</b> of a real walker</div>
-      <div><b>Physics overlays</b> drawn on the real robot</div>
-      <div><b>Hardware-verified challenges</b> across schools</div>
-      <div><b>A pooled research gait dataset</b></div>
-      <div><b>Design-to-print:</b> tune in the lab, export a part</div>
+      <div><b>Digital twin from a phone video</b> of a real walker<br><span class="fn">Q2–Q3 2027 · ~US$ 130k</span></div>
+      <div><b>Physics overlays</b> drawn on the real robot<br><span class="fn">Q3–Q4 2027 · ~US$ 100k</span></div>
+      <div><b>Hardware-verified challenges</b> across schools<br><span class="fn">Q4 2027–Q2 2028 · ~US$ 180k (pilots)</span></div>
+      <div><b>A pooled research gait dataset</b><br><span class="fn">Q1–Q3 2028 · ~US$ 75k</span></div>
+      <div><b>Design-to-print:</b> tune in the lab, export a part<br><span class="fn">Q2–Q3 2028 · ~US$ 100k</span></div>
     </div>
-    <p class="honest">Timeline and cost per item: <span class="ph">PLACEHOLDER: Johnny/David</span></p>
+    <p class="honest">Proposed quarters and budgets, assuming the seed closes in Q1 2027. Each budget comes out of the use of funds on the ask slide. Johnny can speak to the robots he has designed and ready to build.</p>
   </div>
   <aside class="notes"><p>Everything in the next row depends on measured data from printed walkers. That's what pilot funding unlocks.</p><p>The pooled dataset turns classrooms into a distributed research instrument. Pitch it as a future possibility, not a result.</p></aside>
 </section>
@@ -273,12 +285,12 @@
     <div class="tiles">
       <div class="tile"><b class="t">David Patchanian</b><p>Owner of Chance Robotics and Mirai Productions LLC, Pensacola FL. Built gnARly and the printable ResonantRunner line on Cults3D.</p></div>
       <div class="tile"><b class="t">Johnny Godowski - Robot Science</b><p>Science lead. Author of "The Running Leg as Warmiński Pendulum Oscillator" and the FastRunner action lectures on the Xobotix channel.</p></div>
-      <div class="tile"><b class="t">Advisors / pilot faculty</b><p><span class="ph">PLACEHOLDER: only names who have agreed</span></p></div>
+      <div class="tile"><b class="t">Advisors / pilot faculty</b><p>Advisory board forming. Johnny will speak to the advisors and collaborators he is bringing in.</p></div>
     </div>
     <p class="lede" style="margin-top:18px">"Robotics for humanity's harmony with all of creation, not its destruction."</p>
     <p class="credit">Science by Johnny Godowski - Robot Science</p>
   </div>
-  <aside class="notes"><p>The vision line is from the live site's "Who is behind it" section.</p><p>List advisors only with their written OK.</p></aside>
+  <aside class="notes"><p>The vision line is from the live site's "Who is behind it" section.</p><p>Johnny: speak to the advisory board you are forming. Name someone only if they have agreed.</p></aside>
 </section>
 
 <!-- 13 ASK -->
@@ -286,21 +298,21 @@
   <div class="inner two">
     <div>
       <div class="kicker">The ask</div>
-      <p class="bigq">Help us put a printed walker beside every simulated one.</p>
+      <p class="bigq" style="font-size:clamp(26px,3.6vw,42px) !important">Help us put a printed walker beside every simulated one.</p>
       <ul>
-        <li>Raise: <span class="ph">PLACEHOLDER: amount and instrument</span></li>
-        <li>Use of funds: <span class="ph">PLACEHOLDER: e.g. pilot kits, hardware data collection, flight and exo lessons</span></li>
-        <li>Milestones: <span class="ph">PLACEHOLDER: dates for pilot and first hardware data</span></li>
-        <li>Pilot partners sought: <span class="ph">PLACEHOLDER</span></li>
+        <li><b>Proposed ask: US$ 1.5M seed</b> (SAFE or priced seed), about an 18-month runway.</li>
+        <li><b>Milestones, 12–18 months:</b> UWF pilot and first measured gait data (Q2 2027) · Johnny's designed robots built and a 1,000-kit production run (Q3 2027) · flight lesson and digital-twin beta (Q4 2027) · exoskeleton lesson and 3–5 university pilots (Q1 2028) · first paid site licenses and gait dataset v1 (Q2–Q3 2028)</li>
+        <li><b>Pilot partners sought:</b> 3–5 university dynamics and robotics courses for 2027–28, starting with UWF.</li>
       </ul>
+      <table class="uof"><tr><td>Robot builds &amp; tooling (Johnny's designs)</td><td>25% · $375k</td></tr><tr><td>App &amp; AR development</td><td>22% · $330k</td></tr><tr><td>Science-content team (flight, exoskeleton lessons)</td><td>15% · $225k</td></tr><tr><td>University pilots</td><td>12% · $180k</td></tr><tr><td>Operations &amp; reserve</td><td>12% · $180k</td></tr><tr><td>First kit production run (1,000 kits)</td><td>8% · $120k</td></tr><tr><td>IP (patents, trademarks)</td><td>6% · $90k</td></tr></table>
     </div>
     <div style="text-align:center">
       <img class="qr" src="img/qr-lab.svg" alt="QR code: open the gnARly Walker Lab"><p class="credit">Scan to open the live Walker Lab</p>
       <p><a class="btn" href="one-pager.html" target="_blank" rel="noopener">Leave-behind one-pager</a></p>
-      <p class="credit">Contact: <span class="ph">PLACEHOLDER: David's email / phone</span></p>
+      <p class="credit">Contact: David Patchanian, Chance Robotics<br><a href="https://www.linkedin.com/in/dmpatchanian8" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cults3d.com/en/users/ChanceRobotics" target="_blank" rel="noopener">Cults3D store</a></p>
     </div>
   </div>
-  <aside class="notes"><p>Fill every placeholder before the meeting. Don't ad-lib numbers.</p><p>End by handing over the QR card and the one-pager.</p></aside>
+  <aside class="notes"><p>Present this as a proposed ask. Johnny: tell them what the money builds, meaning the robots you already have designed. Keep to the figures on the slide.</p><p>End by handing over the QR card and the one-pager.</p></aside>
 </section>
 
 <!-- 14 CLOSE -->
