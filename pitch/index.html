@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gnARly · investor &amp; demo deck</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="gnARly investor and demo deck: an AR STEM lab built around the ResonantRunner, a passive dynamic walker. Built by David Patchanian. Science by Johnny Godowski - Robot Science.">
+<meta name="theme-color" content="#060b1a">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="pitch.css">
+<style>
+  html, body { height:100%; overflow:hidden; }
+  body { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .deck { position:fixed; inset:0; bottom:52px; }
+  .slide { position:absolute; inset:0; display:none; overflow:auto; -webkit-overflow-scrolling:touch; padding:22px clamp(16px,4vw,56px) 24px;
+    background:radial-gradient(120% 90% at 50% 0%, #13286a 0%, #0d1236 45%, #1c0b28 80%, #060b1a 100%); }
+  .slide.on { display:block; animation:in .35s ease; }
+  @keyframes in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .inner { max-width:1120px; margin:0 auto; min-height:100%; display:flex; flex-direction:column; justify-content:center; }
+  .slide h1 { font-size:clamp(30px,5.4vw,62px); }
+  .slide h2 { font-size:clamp(24px,3.6vw,40px); margin:4px 0 12px; line-height:1.12; letter-spacing:-.01em; }
+  .slide p, .slide li { font-size:clamp(15px,1.55vw,19px); }
+  .slide .lede { font-size:clamp(17px,2vw,23px); }
+  .two { display:grid; gap:22px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:860px) { .two { grid-template-columns:1.05fr 1fr; } .two.wide-r { grid-template-columns:.9fr 1.3fr; } }
+  .pill { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:#18224a; border:1px solid #2a3a72; color:#cfd9f7; margin:0 6px 6px 0; }
+  .tiles { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .tile { background:rgba(14,24,51,.88); border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
+  .tile b.t { display:block; color:var(--gold); font-size:12px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px; }
+  .tile p { margin:4px 0 0; font-size:clamp(14px,1.3vw,16.5px) !important; color:#cfd9f7; }
+  .tile img { width:100%; aspect-ratio:16/9.5; object-fit:cover; object-position:left top; border-radius:10px; display:block; margin-bottom:8px; border:1px solid var(--line); }
+  .honest { margin-top:14px; font-size:13.5px !important; color:var(--muted); border-left:3px solid var(--gold); padding-left:10px; }
+  .credit { color:var(--muted); font-size:14px !important; }
+  .path { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .path .st { border-radius:16px; padding:12px 14px; border:1px solid var(--line); background:rgba(14,24,51,.88); }
+  .path .st.now { border-color:#2a6a4a; } .path .st.next { border-color:#7a5a20; }
+  .path ol { margin:6px 0 0; padding-left:20px; } .path li { font-size:15px !important; margin:2px 0; }
+  .road { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); counter-reset:r; }
+  .road div { background:rgba(14,24,51,.88); border:1px solid #7a5a20; border-radius:14px; padding:10px 12px; font-size:15px; }
+  .road div::before { counter-increment:r; content:counter(r); display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--gold); color:#060b1a; font-weight:800; font-size:13px; margin-right:6px; }
+  .embed { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#0a1330; aspect-ratio:16/10; }
+  .embed img, .embed iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:left top; border:0; }
+  .embed button { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); }
+  .bigq { font-size:clamp(34px,6.4vw,74px) !important; line-height:1.04; font-weight:800; letter-spacing:-.02em; margin:6px 0 14px; }
+  .qr { width:132px; height:132px; background:#fff; border-radius:12px; padding:6px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; height:52px; display:flex; align-items:center; gap:8px; padding:0 12px calc(env(safe-area-inset-bottom)); background:#0b1530; border-top:1px solid var(--line); z-index:5; }
+  .bar button { font:inherit; font-weight:700; color:#fff; background:#18224a; border:1px solid #2a3a72; border-radius:10px; min-width:44px; height:38px; padding:0 12px; cursor:pointer; }
+  .bar button.on { background:var(--mag); border-color:var(--mag); }
+  .bar .count { color:var(--muted); font-size:13px; min-width:54px; text-align:center; }
+  .bar .prog { flex:1; height:4px; background:#18224a; border-radius:4px; overflow:hidden; }
+  .bar .prog i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--mag)); transition:width .3s; }
+  .bar .wm { font-size:16px; margin-right:6px; }
+  @media (max-width:560px) { .bar .wm, .bar .hint { display:none; } }
+  .bar .hint { color:var(--muted); font-size:12px; }
+  .notes { display:none; }
+  body.show-notes .deck { bottom:calc(52px + 34vh); }
+  #notes { display:none; position:fixed; left:0; right:0; bottom:52px; height:34vh; overflow:auto; background:#0e1833; border-top:2px solid var(--mag); padding:12px 18px; font-size:16px; line-height:1.5; z-index:4; }
+  body.show-notes #notes { display:block; }
+  #notes b.h { color:var(--mag); font-size:12px; letter-spacing:.12em; text-transform:uppercase; display:block; margin-bottom:4px; }
+  #notes p { margin:0 0 8px; }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 HOOK -->
+<section class="slide" data-title="Hook">
+  <div class="inner two">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="logo">g</span><b class="wm" style="font-size:26px">gn<span>AR</span>ly</b></div>
+      <div class="kicker">AR STEM lab · resonant robotics</div>
+      <h1>A robot that walks with no motor.</h1>
+      <p class="lede">No motor, no battery, no code. The <b>ResonantRunner</b> walks downhill on gravity and resonance alone. gnARly turns that little machine into a lab students can see, push, break and rebuild on a phone.</p>
+      <p class="credit">Built by David Patchanian · Chance Robotics × Mirai Productions LLC, Pensacola FL<br>Science by Johnny Godowski - Robot Science</p>
+    </div>
+    <img class="shot" src="../hero.png" alt="ResonantRunner passive dynamic walker, 12-inch CAD model, on a ramp" style="max-height:62vh;object-fit:contain">
+  </div>
+  <aside class="notes"><p>Open on the robot, not the company. Let the room look at it for a second.</p><p>"This robot walks with no motor, no battery and no code. Gravity is its only power. Each leg swings like a pendulum, and it settles into its own rhythm."</p><p>Credit Johnny straight away: the science is his.</p></aside>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" data-title="Problem">
+  <div class="inner">
+    <div class="kicker">The problem</div>
+    <h2>Robotics is usually taught motor-first. The physics that makes machines stable stays invisible.</h2>
+    <div class="tiles">
+      <div class="tile"><b class="t">Abstract</b><p>Stability, resonance and limit cycles live in equations and plots. Students rarely get to <i>see</i> why a gait holds or fails.</p></div>
+      <div class="tile"><b class="t">Expensive</b><p>Legged-robot hardware is costly and fragile, so most students watch a demo instead of running one.</p></div>
+      <div class="tile"><b class="t">Disconnected</b><p>The simulation, the lecture and the real machine sit in different places, and the loop from "predict" to "test" seldom closes.</p></div>
+      <div class="tile"><b class="t">Motor-first</b><p>Control code gets the attention. Energy-saving mechanical design (springs, pendulums, geometry) gets very little.</p></div>
+    </div>
+    <p class="honest">Market size and adoption figures: <span class="ph">PLACEHOLDER: Johnny/David to add, each with a cited source URL</span></p>
+  </div>
+  <aside class="notes"><p>Keep this short. It's about lived teaching pain, not numbers.</p><p>Johnny: give one example from your own teaching or research of students not seeing why a walker is stable.</p><p>Don't quote a market figure unless it's on the slide with its source.</p></aside>
+</section>
+
+<!-- 3 SOLUTION -->
+<section class="slide" data-title="Solution">
+  <div class="inner">
+    <div class="kicker">The gnARly solution</div>
+    <h2>One motorless robot, four ways in.</h2>
+    <div class="tiles">
+      <div class="tile"><b class="t">1 · Walker Lab</b><p>A live, in-browser simulator of a passive walker on a ramp, with CG, HIP and MC (metacenter) labels, real falls and no clipping through the platform.</p></div>
+      <div class="tile"><b class="t">2 · AR in your room</b><p>A 12-inch ResonantRunner on your table: Quick Look on iPhone/iPad, WebXR on ARCore Android. No app install.</p></div>
+      <div class="tile"><b class="t">3 · Lessons 1–6</b><p>From resonance and the rimless wheel to stability, biology, the Warmiński oscillator and building your own walker.</p></div>
+      <div class="tile"><b class="t">4 · A real kit</b><p>Print the ResonantRunner (Cults3D files), predict its step rate in the lab, then film it and test the model.</p></div>
+    </div>
+    <p class="honest">The lab simulates a planar compass-gait <b>teaching model</b> of the ResonantRunner, not a full model of the printed machine. Hardware data is still to come.</p>
+  </div>
+  <aside class="notes"><p>"Software you can open in a browser, a robot you can print, and lessons that connect the two."</p><p>Say the honesty line out loud. Professors trust you more when you name the model's limits before they do.</p></aside>
+</section>
+
+<!-- 4 LIVE DEMO -->
+<section class="slide" data-title="Live demo">
+  <div class="inner two wide-r">
+    <div>
+      <div class="kicker">Live demo · Walker Lab</div>
+      <h2>Watch it walk. Push it. Tip it over.</h2>
+      <p><b style="color:var(--gold)">CG</b> sits forward of the <b>HIP</b> axle. The metacenter <b style="color:var(--mag)">MC</b> sits above both: it's where the ground-reaction-force lines meet. While MC stays above CG, a nudge gets a restoring moment.</p>
+      <p>The HUD shows the stability number in real time: <b>|λ| = 0.58 &lt; 1</b> means the gait is stable.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="../lab.html" target="_blank" rel="noopener">Open the live lab</a><a class="btn alt" href="demo-script.html" target="_blank" rel="noopener">Demo script</a></p>
+    </div>
+    <div class="embed" id="embed"><img src="img/lab-walker.jpg" alt="Walker Lab: ResonantRunner teaching model walking on a ramp with CG, HIP and MC labels"><button class="btn mag" id="load-lab" type="button">Load the live lab here</button></div>
+  </div>
+  <aside class="notes"><p>Best done in the real lab tab (follow demo-script.html steps 1–4). The embed button loads the live lab inside the slide if you only have one window.</p><p>Point to CG, HIP, MC. Press Push and it recovers. Raise the ramp and the gait breaks and it falls for real. Press Reset.</p><p>"Falls are real here: the robot tips over as one rigid body and stays down until you reset it."</p></aside>
+</section>
+
+<!-- 5 SCIENCE -->
+<section class="slide" data-title="Science">
+  <div class="inner two">
+    <div>
+      <div class="kicker">The science</div>
+      <h2>Passive dynamics + resonance + geometry = a gait that stabilizes itself.</h2>
+      <ul>
+        <li><b>Passive dynamics:</b> on a gentle slope, gravity puts back the energy each footfall loses.</li>
+        <li><b>Resonance:</b> the step time locks near the swing leg's natural pendulum half-period. Don't fight the spring; drive it in step.</li>
+        <li><b>CG · HIP · MC:</b> where the mass sits and where the force lines meet decide whether a bump gets corrected.</li>
+        <li><b>Floquet stability |λ|:</b> how much a disturbance shrinks per step. Below 1 it dies out. The lab shows 1-step and 2-step |λ|, because a two-pass gait can fool a one-step map.</li>
+      </ul>
+      <p class="credit">Science by Johnny Godowski - Robot Science. One-concept cards: <a href="explainers.html" target="_blank" rel="noopener">explainers.html</a></p>
+    </div>
+    <svg viewBox="0 0 420 320" role="img" aria-label="Walker on a slope with CG forward of the hip and metacenter above both; a disturbance spiral shrinking toward the limit cycle" style="width:100%;max-height:58vh">
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7dffb0"/></marker></defs>
+      <polygon points="0,300 420,300 420,250" fill="#e8d9b0" opacity=".9"/>
+      <line x1="130" y1="286" x2="175" y2="150" stroke="#d62828" stroke-width="10" stroke-linecap="round"/>
+      <line x1="215" y1="276" x2="175" y2="150" stroke="#d62828" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+      <rect x="148" y="136" width="58" height="16" rx="4" fill="#2f7bff"/>
+      <circle cx="175" cy="150" r="6" fill="#fff"/><text x="132" y="128" fill="#fff" font-size="13" font-weight="700">HIP</text>
+      <circle cx="192" cy="144" r="6" fill="#ffd23f"/><text x="200" y="128" fill="#ffd23f" font-size="13" font-weight="700">CG</text>
+      <circle cx="186" cy="40" r="9" fill="none" stroke="#ff5fb8" stroke-width="3"/><circle cx="186" cy="40" r="4" fill="#ff5fb8"/><text x="200" y="45" fill="#ff5fb8" font-size="13" font-weight="700">MC</text>
+      <line x1="130" y1="286" x2="186" y2="40" stroke="#7dffb0" stroke-width="1.5" opacity=".8"/><line x1="215" y1="276" x2="186" y2="40" stroke="#7dffb0" stroke-width="1.5" opacity=".5"/>
+      <g transform="translate(330,110)"><circle r="44" fill="none" stroke="#2a3a72"/><path d="M40,0 A38,36 0 1 1 -2,-36 A30,28 0 1 1 22,14 A18,16 0 1 1 6,-10 A8,7 0 1 1 3,3" fill="none" stroke="#7dffb0" stroke-width="2.5" marker-end="url(#ar1)"/><text x="-40" y="66" fill="#9aa9cf" font-size="12">|λ| &lt; 1: push dies out</text></g>
+    </svg>
+  </div>
+  <aside class="notes"><p>Johnny's slide. Ball-in-a-bowl picture for |λ|.</p><p>Metacenter definition follows the Compendium Vol. 4: the GRF lines meet at a point above the CG, so a pitch disturbance makes a restoring moment. Roll is described, not simulated: the lab is planar.</p></aside>
+</section>
+
+<!-- 6 FEATURE TOUR -->
+<section class="slide" data-title="Feature tour">
+  <div class="inner">
+    <div class="kicker">Feature tour · all live in v0.8.1</div>
+    <h2>Six tools that turn watching into experimenting.</h2>
+    <div class="tiles">
+      <div class="tile"><img src="img/lab-map.jpg" alt="3D stability map" loading="lazy"><b class="t">3D stability map</b><p>An |λ| landscape (1-step / 2-step) over CG offset × slope. Green valleys are stable.</p></div>
+      <div class="tile"><img src="img/lab-whatif.jpg" alt="Ghost what-if replay" loading="lazy"><b class="t">Ghost what-if</b><p>A translucent ghost replays the next steps from the same state with one change.</p></div>
+      <div class="tile"><img src="img/lab-guide.jpg" alt="Built-in Lab Guide" loading="lazy"><b class="t">Lab Guide tutor</b><p>A rule-based guide built into the page (not a cloud AI). It reads the live state and asks questions instead of giving answers.</p></div>
+      <div class="tile"><img src="img/lab-resonance.jpg" alt="Resonance tab" loading="lazy"><b class="t">Resonance thread</b><p>One spring-mass oscillator mapped onto a leg swing, a wing stroke and a knee lock.</p></div>
+      <div class="tile"><img src="img/lab-design.jpg" alt="Design and challenges" loading="lazy"><b class="t">Design + challenges</b><p>Tune CG and foot size, then go for the longest walk or the lowest energy per step. Local leaderboard.</p></div>
+      <div class="tile"><b class="t">Shared lab · beta</b><p>Devices sync the walker setup by a peer link or a copied setup link. No accounts and no personal data. It shares settings, not a fused AR world.</p><b class="t" style="margin-top:10px">Lineage</b><p>The About page traces the Xobotix resonance-robotics family tree, from Wave Walker to FastRunner to the printable ResonantRunner.</p></div>
+    </div>
+    <p class="honest">Map values, ghost replays and challenge scores all come from the teaching-model simulation. Hardware verification comes later.</p>
+  </div>
+  <aside class="notes"><p>Show one or two of these live rather than all six (demo script steps 5–9).</p><p>If asked "is the tutor ChatGPT?": no. It's rule-based, it runs in the page, and it sends nothing to a server.</p></aside>
+</section>
+
+<!-- 7 CURRICULUM -->
+<section class="slide" data-title="Curriculum">
+  <div class="inner">
+    <div class="kicker">The curriculum path</div>
+    <h2>Walking today. Flight and exoskeletons next. Same oscillator throughout.</h2>
+    <div class="path">
+      <div class="st now"><span class="ev ev-doc">Live</span><h3>Walking · Lessons 1–6</h3><ol><li>Resonance &amp; natural frequency</li><li>From rimless wheel to passive walker</li><li>Compass gait &amp; slope stability</li><li>Biology: legs, tendons &amp; springs</li><li>The running leg as a Warmiński pendulum oscillator</li><li>Build your ResonantRunner</li></ol></div>
+      <div class="st next"><span class="ev ev-prop">Future lesson</span><h3>Flapping flight</h3><p style="font-size:15px">The wing stroke as a tuned oscillator, paired with the printable Avian Wing Emulator. A bridge is in Lesson 4 now; the full lesson isn't written yet.</p></div>
+      <div class="st next"><span class="ev ev-prop">Future lesson</span><h3>Passive exoskeletons</h3><p style="font-size:15px">Stance-lock / swing-free knees for rehabilitation, industry and enhanced abilities, paired with the Passive Dynamic Exoskeleton Knee Lock. A bridge is in Lesson 6 now.</p></div>
+    </div>
+    <p class="honest">Each lesson has a plain layer and a graduate layer. Flight and exoskeleton content is a teaching analogy, not a flight test or a clinical result.</p>
+  </div>
+  <aside class="notes"><p>The selling point: students learn one idea, a spring-mass oscillator driven in step, and then meet it in a leg, a wing and a knee.</p><p>Flight and exo lessons are planned, not built. Say so.</p></aside>
+</section>
+
+<!-- 8 EDITIONS -->
+<section class="slide" data-title="Editions">
+  <div class="inner">
+    <div class="kicker">Editions &amp; pilots</div>
+    <h2>One core, course-specific editions.</h2>
+    <div class="tiles">
+      <div class="tile"><b class="t">UWF edition</b><p>Pilot edition built for EEE 6734 graduate students at the University of West Florida (proposed first pilot).</p><p><a href="../" target="_blank" rel="noopener">malealphadeltaforceman-bot.github.io/gnarly</a></p></div>
+      <div class="tile"><b class="t">Michigan · proposed</b><p>A proposed companion module for EECS/ROB 464 Hands-On Robotics: print, simulate, compare step timing.</p><p><a href="https://malealphadeltaforceman-bot.github.io/gnarly-umich/" target="_blank" rel="noopener">gnarly-umich</a></p></div>
+      <div class="tile"><b class="t">Florida · proposed</b><p>A proposed companion module for EML 6281 Geometry of Mechanisms and Robots I.</p><p><a href="https://malealphadeltaforceman-bot.github.io/gnarly-uf/" target="_blank" rel="noopener">gnarly-uf</a></p></div>
+    </div>
+    <p class="honest">Michigan and Florida are proposed companion modules only: independent educational prototypes, not official university course material and not endorsed by either university. Pilot status and dates: <span class="ph">PLACEHOLDER: David to confirm</span></p>
+  </div>
+  <aside class="notes"><p>Same engine, retitled per course. That's the scaling story: a new edition is content and framing work, not a rebuild.</p><p>Never imply a university has signed on. Use "proposed companion module" word for word.</p></aside>
+</section>
+
+<!-- 9 KIT -->
+<section class="slide" data-title="Physical kit">
+  <div class="inner">
+    <div class="kicker">The physical kit</div>
+    <h2>Simulate it, then print it. Three Chance Robotics models, US$ 20 each.</h2>
+    <div class="tiles">
+      <div class="tile"><img src="../hero.png" alt="ResonantRunner" style="object-fit:contain;background:#060b1a" loading="lazy"><b class="t">ResonantRunner</b><p>A 12-inch 3D-printed passive dynamic walker with an elastopolymer locking knee. It's the robot the lab models.</p><p><a href="https://cults3d.com/en/3d-model/various/xti-passive-dynamic-robot-walker" target="_blank" rel="noopener">ResonantRunner print files on Cults3D</a></p></div>
+      <div class="tile"><img src="../avian-wing-emulator.jpg" alt="Avian Wing Emulator" loading="lazy"><b class="t">Avian Wing Emulator</b><p>A printable flapping linkage for the future flight lesson.</p><p><a href="https://cults3d.com/en/3d-model/various/xti-avian-wing-emulator" target="_blank" rel="noopener">Avian Wing Emulator on Cults3D</a></p></div>
+      <div class="tile"><img src="../xoprk-knee.jpg" alt="Passive Dynamic Exoskeleton Knee Lock" style="object-position:center" loading="lazy"><b class="t">Exoskeleton Knee Lock</b><p>A stance-lock / swing-free knee, the wearable cousin of the walker's knee.</p><p><a href="https://cults3d.com/en/3d-model/various/xti-passive-locking-exoskeleton-knee" target="_blank" rel="noopener">Passive Dynamic Exoskeleton Knee Lock on Cults3D</a></p></div>
+    </div>
+    <p class="honest">Store: <a href="https://cults3d.com/en/users/ChanceRobotics" target="_blank" rel="noopener">cults3d.com/en/users/ChanceRobotics</a>. Sales to date: <span class="ph">PLACEHOLDER: David, only if you choose to share</span></p>
+  </div>
+  <aside class="notes"><p>This closes the loop: predict in the lab, print for about the cost of filament plus the US$ 20 files, then test on a real ramp.</p><p>Lesson 6 is the build-and-validate lesson.</p></aside>
+</section>
+
+<!-- 10 ROADMAP -->
+<section class="slide" data-title="Roadmap">
+  <div class="inner">
+    <div class="kicker">Roadmap</div>
+    <h2>Software tools are done. Next comes the real robot.</h2>
+    <p><span class="ev ev-doc">Shipped · v0.8.1</span> Walker Lab with CG/HIP/MC, real falls, stability map, ghost what-if, Lab Guide, Resonance thread, Shared lab (beta), Design + challenges, Lessons 1–6, AR, three editions.</p>
+    <p><span class="ev ev-prop">Next · needs hardware</span></p>
+    <div class="road">
+      <div><b>Digital twin from a phone video</b> of a real walker</div>
+      <div><b>Physics overlays</b> drawn on the real robot</div>
+      <div><b>Hardware-verified challenges</b> across schools</div>
+      <div><b>A pooled research gait dataset</b></div>
+      <div><b>Design-to-print:</b> tune in the lab, export a part</div>
+    </div>
+    <p class="honest">Timeline and cost per item: <span class="ph">PLACEHOLDER: Johnny/David</span></p>
+  </div>
+  <aside class="notes"><p>Everything in the next row depends on measured data from printed walkers. That's what pilot funding unlocks.</p><p>The pooled dataset turns classrooms into a distributed research instrument. Pitch it as a future possibility, not a result.</p></aside>
+</section>
+
+<!-- 11 WHY NOW -->
+<section class="slide" data-title="Why now">
+  <div class="inner two">
+    <div>
+      <div class="kicker">Why now · what's new</div>
+      <h2>The pieces finally fit in a student's pocket.</h2>
+      <ul>
+        <li><b>Phones do AR in the browser.</b> Quick Look and WebXR mean no app to install.</li>
+        <li><b>Desktop 3D printing</b> makes a real walker a print job, not a lab purchase.</li>
+        <li><b>Live analysis students can see:</b> |λ| maps, ghost replays and a guide that asks questions.</li>
+      </ul>
+    </div>
+    <div class="card" style="background:rgba(14,24,51,.88)">
+      <h3 style="color:var(--gold)">What makes it new</h3>
+      <ul style="margin:6px 0;padding-left:20px">
+        <li>A <b>motorless</b> robot as the teaching platform.</li>
+        <li><b>One oscillator thread</b> across walking, flight and exoskeletons.</li>
+        <li>A closed <b>sim → print → test</b> loop.</li>
+        <li>Built on a documented resonance-robotics lineage.</li>
+        <li><b>Honest evidence labels:</b> documented vs proposed, teaching model vs hardware.</li>
+      </ul>
+      <p class="credit" style="margin:6px 0 0">Comparison grid: <a href="landscape.html" target="_blank" rel="noopener">landscape.html</a></p>
+    </div>
+  </div>
+  <aside class="notes"><p>Don't claim "first" or "only". Say "what makes it new" and list the combination.</p></aside>
+</section>
+
+<!-- 12 TEAM -->
+<section class="slide" data-title="Team">
+  <div class="inner">
+    <div class="kicker">The team</div>
+    <h2>Builder + scientist.</h2>
+    <div class="tiles">
+      <div class="tile"><b class="t">David Patchanian</b><p>Owner of Chance Robotics and Mirai Productions LLC, Pensacola FL. Built gnARly and the printable ResonantRunner line on Cults3D.</p></div>
+      <div class="tile"><b class="t">Johnny Godowski - Robot Science</b><p>Science lead. Author of "The Running Leg as Warmiński Pendulum Oscillator" and the FastRunner action lectures on the Xobotix channel.</p></div>
+      <div class="tile"><b class="t">Advisors / pilot faculty</b><p><span class="ph">PLACEHOLDER: only names who have agreed</span></p></div>
+    </div>
+    <p class="lede" style="margin-top:18px">"Robotics for humanity's harmony with all of creation, not its destruction."</p>
+    <p class="credit">Science by Johnny Godowski - Robot Science</p>
+  </div>
+  <aside class="notes"><p>The vision line is from the live site's "Who is behind it" section.</p><p>List advisors only with their written OK.</p></aside>
+</section>
+
+<!-- 13 ASK -->
+<section class="slide" data-title="The ask">
+  <div class="inner two">
+    <div>
+      <div class="kicker">The ask</div>
+      <p class="bigq">Help us put a printed walker beside every simulated one.</p>
+      <ul>
+        <li>Raise: <span class="ph">PLACEHOLDER: amount and instrument</span></li>
+        <li>Use of funds: <span class="ph">PLACEHOLDER: e.g. pilot kits, hardware data collection, flight and exo lessons</span></li>
+        <li>Milestones: <span class="ph">PLACEHOLDER: dates for pilot and first hardware data</span></li>
+        <li>Pilot partners sought: <span class="ph">PLACEHOLDER</span></li>
+      </ul>
+    </div>
+    <div style="text-align:center">
+      <img class="qr" src="img/qr-lab.svg" alt="QR code: open the gnARly Walker Lab"><p class="credit">Scan to open the live Walker Lab</p>
+      <p><a class="btn" href="one-pager.html" target="_blank" rel="noopener">Leave-behind one-pager</a></p>
+      <p class="credit">Contact: <span class="ph">PLACEHOLDER: David's email / phone</span></p>
+    </div>
+  </div>
+  <aside class="notes"><p>Fill every placeholder before the meeting. Don't ad-lib numbers.</p><p>End by handing over the QR card and the one-pager.</p></aside>
+</section>
+
+<!-- 14 CLOSE -->
+<section class="slide" data-title="Close">
+  <div class="inner" style="text-align:center;align-items:center">
+    <span class="logo" style="width:64px;height:64px;font-size:30px">g</span>
+    <h1 style="margin-top:12px">gn<span class="ar">AR</span>ly</h1>
+    <p class="lede">No motor. Just gravity, resonance and good geometry, and now a lab to learn them in.</p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="btn" href="../" target="_blank" rel="noopener">App home</a><a class="btn alt" href="../lab.html" target="_blank" rel="noopener">Walker Lab</a><a class="btn alt" href="explainers.html" target="_blank" rel="noopener">Explainers</a><a class="btn alt" href="demo-script.html" target="_blank" rel="noopener">Demo script</a></p>
+    <p class="credit">Full kit: <a href="one-pager.html">One-pager</a> · <a href="explainers.html">Explainer cards</a> · <a href="landscape.html">Landscape</a> · <a href="review-checklist.html">Review checklist</a> · <a href="storyboard.html">60-s storyboard</a> · <a href="qr-card.html">QR cards</a></p>
+    <p class="honest" style="text-align:left;max-width:720px">The lab is a teaching model (planar compass gait with the ResonantRunner's CG/HIP/MC layout). Hardware data from printed walkers is still to come.</p>
+    <p class="credit">Built by David Patchanian · Chance Robotics × Mirai Productions LLC · Science by Johnny Godowski - Robot Science</p>
+  </div>
+  <aside class="notes"><p>Thank Johnny. Take questions. The likely ones, with answers, are in demo-script.html.</p></aside>
+</section>
+
+</main>
+<div id="notes" aria-live="polite"></div>
+<nav class="bar" aria-label="Slide navigation">
+  <b class="wm">gn<span>AR</span>ly</b>
+  <button id="prev" type="button" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 14</span>
+  <button id="next" type="button" aria-label="Next slide">›</button>
+  <div class="prog"><i id="prog"></i></div>
+  <span class="hint">← → · N notes · F full screen</span>
+  <button id="nbtn" type="button" title="Presenter notes (N)">Notes</button>
+</nav>
+<script>
+(() => {
+  const S = [...document.querySelectorAll('.slide')], n = S.length;
+  const notes = document.getElementById('notes'), count = document.getElementById('count'), prog = document.getElementById('prog'), nbtn = document.getElementById('nbtn');
+  let i = Math.min(n - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function go(k) {
+    i = Math.min(n - 1, Math.max(0, k));
+    S.forEach((s, j) => s.classList.toggle('on', j === i));
+    S[i].scrollTop = 0;
+    count.textContent = (i + 1) + ' / ' + n;
+    prog.style.width = ((i + 1) / n * 100) + '%';
+    const a = S[i].querySelector('.notes');
+    notes.innerHTML = '<b class="h">Notes · ' + (i + 1) + ' · ' + (S[i].dataset.title || '') + '</b>' + (a ? a.innerHTML : '');
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function toggleNotes() { document.body.classList.toggle('show-notes'); nbtn.classList.toggle('on', document.body.classList.contains('show-notes')); }
+  document.getElementById('prev').onclick = () => go(i - 1);
+  document.getElementById('next').onclick = () => go(i + 1);
+  nbtn.onclick = toggleNotes;
+  addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input,textarea,iframe')) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if ((k === 'f' || k === 'F') && document.documentElement.requestFullscreen) { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  });
+  let x0 = null, y0 = null;
+  const deck = document.getElementById('deck');
+  deck.addEventListener('touchstart', (e) => { if (e.target.closest('.embed iframe')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  deck.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  addEventListener('hashchange', () => { const k = (parseInt(location.hash.slice(1), 10) || 1) - 1; if (k !== i) go(k); });
+  document.getElementById('load-lab').onclick = () => {
+    const f = document.createElement('iframe'); f.src = '../lab.html'; f.title = 'gnARly Walker Lab (live)'; f.allow = 'xr-spatial-tracking; fullscreen';
+    const box = document.getElementById('embed'); box.innerHTML = ''; box.appendChild(f);
+  };
+  go(i);
+})();
+</script>
+</body>
+</html>

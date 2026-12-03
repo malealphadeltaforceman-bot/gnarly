@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gnARly · one-page leave-behind</title><meta name="robots" content="noindex"><meta name="theme-color" content="#060b1a">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="pitch.css">
+<style>
+@page { size: Letter; margin: 0; }
+html, body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page { max-width:8.5in; margin:0 auto; padding:.32in .42in .2in; background:var(--bg); }
+.hd { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.hd h1 { font-size:28px; margin:4px 0 4px; }
+.hd .lede { font-size:14.5px; margin:0; }
+.qrb { text-align:center; flex:0 0 auto; }
+.qrb img { width:92px; height:92px; background:#fff; border-radius:8px; padding:4px; display:block; }
+.qrb small { color:var(--muted); font-size:10px; }
+.hero { display:grid; grid-template-columns:1.25fr 1fr; gap:12px; margin:12px 0 6px; }
+.hero img { width:100%; height:138px; object-fit:cover; object-position:left top; border-radius:12px; border:1px solid var(--line); display:block; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.bx { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 12px; font-size:11.6px; line-height:1.38; }
+.bx h3 { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 4px; }
+.bx ul { margin:0; padding-left:16px; } .bx li { margin:1px 0; } .bx p { margin:0 0 3px; }
+.full { grid-column:1 / -1; }
+.honest { font-size:11.5px; color:var(--muted); border-left:3px solid var(--gold); padding-left:8px; margin:8px 0 4px; }
+.ft { display:flex; justify-content:space-between; gap:10px; font-size:10.5px; color:var(--muted); margin-top:6px; }
+.ph { font-size:11px; }
+@media (max-width:640px) { .hero, .cols { grid-template-columns:1fr; } .hd { flex-direction:column; } .page { padding:16px; } }
+@media print { .noprint { display:none; } }
+</style></head><body>
+<div class="wrap noprint" style="padding-bottom:0"><header class="top noprint"><a class="brand" href="./"><span class="logo">g</span><div><b class="wm">gn<span>AR</span>ly</b><small>Investor &amp; demo kit · Built by David Patchanian · Science by Johnny Godowski - Robot Science</small></div></a><nav class="kitnav"><a href="./">Deck</a><a href="demo-script.html">Demo script</a><a href="one-pager.html" class="on">One-pager</a><a href="explainers.html">Explainers</a><a href="landscape.html">Landscape</a><a href="review-checklist.html">Review checklist</a><a href="storyboard.html">60-s storyboard</a><a href="qr-card.html">QR cards</a></nav></header><p class="muted" style="font-size:13px">Printable version: <a href="gnarly-one-pager.pdf">gnarly-one-pager.pdf</a> (Letter)</p></div>
+<div class="page">
+  <div class="hd">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="logo">g</span><b class="wm">gn<span>AR</span>ly</b><span class="kicker" style="margin-left:6px;font-size:11px">AR STEM lab · resonant robotics</span></div>
+      <h1>A robot that walks with no motor.</h1>
+      <p class="lede">gnARly is a browser and AR lab built around the <b>ResonantRunner</b>, a 12-inch 3D-printed passive dynamic walker that walks downhill on gravity and resonance alone. Students see, push, break and redesign it, then print one and test their predictions.</p>
+    </div>
+    <div class="qrb"><img src="img/qr-lab.svg" alt="QR code to the Walker Lab"><small>Open the live lab</small></div>
+  </div>
+  <div class="hero"><img src="img/lab-walker.jpg" alt="Walker Lab with CG, HIP and MC labels" style="object-position:35% 30%"><img src="img/lab-map.jpg" alt="3D stability map of |λ|"></div>
+  <div class="cols">
+    <div class="bx"><h3>The problem</h3><p>Robotics is usually taught motor-first and code-first. The mechanics that make a machine stable (springs, pendulums, geometry) stay abstract, and legged hardware is costly and fragile.</p></div>
+    <div class="bx"><h3>The science</h3><ul><li><b>Passive dynamics:</b> the slope repays the energy each step loses.</li><li><b>Resonance:</b> step time locks to the leg's natural swing.</li><li><b>CG · HIP · MC:</b> a metacenter above the CG makes a restoring moment.</li><li><b>Floquet |λ|:</b> under 1, a push dies out (1-step and 2-step).</li></ul></div>
+    <div class="bx"><h3>In the live lab (v0.8.1)</h3><ul><li>CG, HIP, MC labels · real falls · no clipping</li><li>3D stability map of |λ| over CG × slope</li><li>Ghost what-if replays from the same state</li><li>Built-in, rule-based Lab Guide (not a cloud AI)</li><li>Resonance tab: one oscillator → leg, wing, knee</li><li>Design + challenges, local leaderboard · Shared lab (beta)</li><li>AR on iPhone/iPad and ARCore Android, no install</li></ul></div>
+    <div class="bx"><h3>Curriculum</h3><p><b>Walking, Lessons 1–6:</b> resonance → rimless wheel → compass gait &amp; stability → biology → Warmiński oscillator → build your ResonantRunner.</p><p><b>Future lessons:</b> flapping flight · passive exoskeletons for rehab, industry and enhanced abilities.</p><p>The family tree traces the Xobotix resonance-robotics lineage.</p></div>
+    <div class="bx"><h3>Editions</h3><p><b>UWF:</b> EEE 6734 pilot edition.</p><p><b>Proposed companion modules:</b> UM EECS/ROB 464 and UF EML 6281. These are independent prototypes, not official or endorsed course material.</p></div>
+    <div class="bx"><h3>Physical kit · Cults3D, US$ 20 each</h3><p>ResonantRunner · Avian Wing Emulator · Passive Dynamic Exoskeleton Knee Lock.<br>cults3d.com/en/users/ChanceRobotics</p></div>
+    <div class="bx full"><h3>Roadmap · next, hardware-dependent</h3><p>Digital twin from a phone video of a real walker · physics overlays on the real robot · hardware-verified cross-school challenges · a pooled research gait dataset · design-to-print.</p></div>
+    <div class="bx"><h3>Team</h3><p><b>David Patchanian</b>, owner, Chance Robotics × Mirai Productions LLC, Pensacola FL. Builder.</p><p><b>Johnny Godowski - Robot Science</b>, science lead.</p></div>
+    <div class="bx"><h3>The ask</h3><p><span class="ph">PLACEHOLDER: amount · use of funds · milestones</span></p><p>Contact: <span class="ph">PLACEHOLDER: David's email / phone</span></p></div>
+  </div>
+  <p class="honest">Honest status: the simulator is a teaching model (planar compass gait with the ResonantRunner's CG/HIP/MC layout), not a full model of the printed machine. Hardware data is still to come. Market figures are left out until we can cite a source for each.</p>
+  <div class="ft"><span>malealphadeltaforceman-bot.github.io/gnarly</span><span>Science by Johnny Godowski - Robot Science · Built by David Patchanian</span></div>
+</div>
+</body></html>

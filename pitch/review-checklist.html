@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gnARly · science review checklist</title><meta name="robots" content="noindex"><meta name="theme-color" content="#060b1a">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="pitch.css">
+<style>
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:12px 0}
+legend{font-weight:800;color:var(--gold);padding:0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+label.ck:last-of-type{border-bottom:0}
+label.ck input{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--mag)}
+label.ck a{font-size:13px}
+textarea{width:100%;min-height:90px;background:#070d22;color:var(--ink);border:1px solid #2a3a72;border-radius:12px;padding:10px;font:inherit}
+.prog{font-weight:800;color:var(--mag)}
+</style></head><body><div class="wrap">
+<header class="top noprint"><a class="brand" href="./"><span class="logo">g</span><div><b class="wm">gn<span>AR</span>ly</b><small>Investor &amp; demo kit · Built by David Patchanian · Science by Johnny Godowski - Robot Science</small></div></a><nav class="kitnav"><a href="./">Deck</a><a href="demo-script.html">Demo script</a><a href="one-pager.html">One-pager</a><a href="explainers.html">Explainers</a><a href="landscape.html">Landscape</a><a href="review-checklist.html" class="on">Review checklist</a><a href="storyboard.html">60-s storyboard</a><a href="qr-card.html">QR cards</a></nav></header>
+<div class="kicker">Review checklist · for Johnny Godowski</div>
+<h1>Sign off the science before the demo.</h1>
+<p class="lede">Tick each item once you've checked it in the live app. Ticks and notes save in this browser only. Use "Copy my notes" to send them to David. Progress: <span class="prog" id="prog">0</span></p>
+<form id="f">
+<fieldset><legend>Walker Lab · physics</legend>
+<label class="ck"><input type="checkbox">CG sits forward of HIP, and MC sits above both, matching the ResonantRunner design intent. <a href="../lab.html" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">The metacenter wording (GRF lines converge above the CG; restoring pitch moment) matches Vol. 4.</label>
+<label class="ck"><input type="checkbox">Push recovers at 3°; steeper ramps break the gait; falls look physical; no clipping through the ramp.</label>
+<label class="ck"><input type="checkbox">|λ|₁ ≈ 0.58 and |λ|₂ ≈ 0.34 at the defaults are plausible for this compass-gait teaching model.</label>
+<label class="ck"><input type="checkbox">"Resonance match" (step time vs leg pendulum ½-period) is described correctly.</label>
+<label class="ck"><input type="checkbox">Every screen calls it a teaching model and doesn't overclaim the printed machine.</label>
+</fieldset>
+<fieldset><legend>Lab tools</legend>
+<label class="ck"><input type="checkbox">Map: the green/pink |λ| landscape over CG × slope reads correctly; the 1-step / 2-step toggle makes sense.</label>
+<label class="ck"><input type="checkbox">What-if: the ghost starts from the same state and changes only one thing.</label>
+<label class="ck"><input type="checkbox">Guide: questions are correct, Socratic and never wrong-footed; it says "rule-based, not a cloud AI".</label>
+<label class="ck"><input type="checkbox">Design: challenge scores are labeled as simulation only.</label>
+<label class="ck"><input type="checkbox">Share (beta): the scope is clear (settings sync, not a shared AR world).</label>
+<label class="ck"><input type="checkbox">Resonance tab: ω₀ = √(k/m) and the leg / wing / knee mappings are fair analogies. <a href="../lab.html#resonance" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">Throttle tab: Warmiński throttle steps −0.05 / −0.07 / −0.12 and the wording match your source. <a href="../lab.html#throttle" target="_blank" rel="noopener">open</a></label>
+</fieldset>
+<fieldset><legend>Lessons</legend>
+<label class="ck"><input type="checkbox">Lesson 1 · Resonance &amp; natural frequency <a href="../lesson-1.html" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">Lesson 2 · From rimless wheel to passive walker <a href="../lesson-2.html" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">Lesson 3 · Compass gait &amp; slope stability <a href="../lesson-3.html" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">Lesson 4 · Biology: legs, tendons &amp; springs (and the flight bridge) <a href="../lesson-4.html" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">Lesson 5 · The running leg as a Warmiński pendulum oscillator <a href="../lesson-5.html" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">Lesson 6 · Build your ResonantRunner (and the exoskeleton bridge) <a href="../lesson-6.html" target="_blank" rel="noopener">open</a></label>
+<label class="ck"><input type="checkbox">Graduate-layer equations and symbols are correct throughout.</label>
+</fieldset>
+<fieldset><legend>Claims, credits &amp; editions</legend>
+<label class="ck"><input type="checkbox">"Science by Johnny Godowski - Robot Science" appears, and your sources are credited correctly.</label>
+<label class="ck"><input type="checkbox">The family tree (About) is accurate and keeps the machines distinct.</label>
+<label class="ck"><input type="checkbox">Michigan and UF read as proposed companion modules only, with no endorsement implied. <a href="https://malealphadeltaforceman-bot.github.io/gnarly-umich/" target="_blank" rel="noopener">UM</a> · <a href="https://malealphadeltaforceman-bot.github.io/gnarly-uf/" target="_blank" rel="noopener">UF</a></label>
+<label class="ck"><input type="checkbox">Flight and exoskeleton content is labeled as future lessons or analogies.</label>
+<label class="ck"><input type="checkbox">The deck, one-pager and explainer cards are scientifically accurate. <a href="./" target="_blank" rel="noopener">deck</a> · <a href="explainers.html" target="_blank" rel="noopener">cards</a></label>
+</fieldset>
+<fieldset><legend>Devices</legend>
+<label class="ck"><input type="checkbox">iPhone Safari: lab runs; AR Quick Look opens from the home page.</label>
+<label class="ck"><input type="checkbox">Laptop Chrome/Safari: lab runs smoothly at full screen.</label>
+<label class="ck"><input type="checkbox">Works offline after the first visit (airplane-mode test).</label>
+</fieldset>
+<h2>Notes for David</h2>
+<textarea id="notes" placeholder="Corrections, page and step, suggested wording…"></textarea>
+<p class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="copy">Copy my notes</button><button type="button" class="btn alt" onclick="print()">Print</button><button type="button" class="btn alt" id="clear">Clear</button></p>
+</form>
+<footer>Science by Johnny Godowski - Robot Science · Built by David Patchanian</footer>
+</div>
+<script>
+(() => {
+  const K = 'gnarly-review-v1', boxes = [...document.querySelectorAll('#f input[type=checkbox]')], notes = document.getElementById('notes'), prog = document.getElementById('prog');
+  let s = {}; try { s = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
+  boxes.forEach((b, i) => { b.checked = !!(s.c || [])[i]; });
+  notes.value = s.n || '';
+  const save = () => { const c = boxes.map((b) => b.checked); try { localStorage.setItem(K, JSON.stringify({ c, n: notes.value })); } catch (e) {} prog.textContent = c.filter(Boolean).length + ' / ' + boxes.length; };
+  boxes.forEach((b) => b.addEventListener('change', save)); notes.addEventListener('input', save); save();
+  document.getElementById('clear').onclick = () => { if (confirm('Clear all ticks and notes?')) { boxes.forEach((b) => (b.checked = false)); notes.value = ''; save(); } };
+  document.getElementById('copy').onclick = async () => {
+    const lines = boxes.map((b) => (b.checked ? '[x] ' : '[ ] ') + b.parentElement.textContent.replace(/\s*(open|UM · UF|deck · cards)\s*$/, '').trim());
+    const txt = 'gnARly review: ' + prog.textContent + '\n\n' + lines.join('\n') + '\n\nNotes:\n' + notes.value;
+    try { await navigator.clipboard.writeText(txt); document.getElementById('copy').textContent = 'Copied ✓'; } catch (e) { notes.value = txt; notes.select(); }
+  };
+})();
+</script>
+</body></html>

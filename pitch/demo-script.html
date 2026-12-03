@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gnARly · 5-minute demo script</title><meta name="robots" content="noindex"><meta name="theme-color" content="#060b1a">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="pitch.css">
+<style>
+.step { display:grid; grid-template-columns:74px 1fr; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; margin:10px 0; }
+.step .t { color:var(--mag); font-weight:800; font-size:15px; }
+.step .t small { display:block; color:var(--muted); font-weight:600; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+.do b { color:#fff; } .do { margin:0 0 6px; }
+.say { color:#b9c6ea; font-style:italic; border-left:3px solid var(--mag); padding-left:10px; margin:6px 0; }
+.if { color:var(--muted); font-size:13.5px; margin:6px 0 0; }
+.if::before { content:"If stuck: "; color:var(--gold); font-weight:700; }
+details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin:8px 0; }
+summary { cursor:pointer; font-weight:700; }
+details p { margin:8px 0 2px; color:#cfd9f7; }
+.prep li { margin:3px 0; }
+@media (max-width:520px) { .step { grid-template-columns:1fr; gap:4px; } }
+</style></head><body><div class="wrap">
+<header class="top noprint"><a class="brand" href="./"><span class="logo">g</span><div><b class="wm">gn<span>AR</span>ly</b><small>Investor &amp; demo kit · Built by David Patchanian · Science by Johnny Godowski - Robot Science</small></div></a><nav class="kitnav"><a href="./">Deck</a><a href="demo-script.html" class="on">Demo script</a><a href="one-pager.html">One-pager</a><a href="explainers.html">Explainers</a><a href="landscape.html">Landscape</a><a href="review-checklist.html">Review checklist</a><a href="storyboard.html">60-s storyboard</a><a href="qr-card.html">QR cards</a></nav></header>
+<div class="kicker">Demo script · 5 minutes · live Walker Lab</div>
+<h1>Click by click, with what to say.</h1>
+<p class="lede">Lab: <a href="../lab.html" target="_blank" rel="noopener">malealphadeltaforceman-bot.github.io/gnarly/lab.html</a>. It works on a laptop (best for investors) or on an iPhone or iPad in Safari. Tabs across the top: Lessons · Walker Lab · Throttle · Resonance · About. The tool tabs in the right panel: Guide · What-if · Map · Design · Share.</p>
+
+<div class="card"><h3>Before you start (2 minutes)</h3><ul class="prep">
+<li>Open the lab once ahead of time so it caches, then reload it fresh just before the demo. It still works offline after the first visit.</li>
+<li>Keep a second tab open on the <a href="./" target="_blank" rel="noopener">deck</a> and one on the <a href="../" target="_blank" rel="noopener">app home</a> (for AR on iPhone).</li>
+<li>If you can, put a printed ResonantRunner and a small ramp on the table.</li>
+<li>Laptop: full screen, zoom at 100%, notifications off. Phone: Do Not Disturb, full battery, hotspot as backup.</li>
+</ul></div>
+
+<div class="step"><div class="t">0:00<small>Hook</small></div><div>
+<p class="do">The lab opens on <b>Walker Lab</b> with the walker stepping down the ramp. The top-left HUD reads <b>Stable gait ✓</b>.</p>
+<p class="say">"This is the ResonantRunner, a robot that walks with no motor, no battery and no code. Gravity is its only power. What you're seeing is our teaching model of it, solved live in the browser."</p>
+<p class="if">If the walker is lying down, press <b>Reset</b>.</p></div></div>
+
+<div class="step"><div class="t">0:30<small>CG · HIP · MC</small></div><div>
+<p class="do">Point to the three floating labels. If they're hidden, tick <b>CG · hip · metacenter</b>.</p>
+<p class="say">"Yellow is the center of gravity, a bit forward of the white hip axle. Pink, way up top, is the metacenter: where the ground-force lines meet. While it stays above the CG, any wobble gets pushed back. Ships use the same idea."</p></div></div>
+
+<div class="step"><div class="t">1:00<small>Push it</small></div><div>
+<p class="do">Press <b>Push</b>. The walker stumbles and then recovers. Point to the readouts: <b>Resonance match</b> and <b>Stability |λ|₁ ≈ 0.58</b>.</p>
+<p class="say">"It recovered with no controller. That 0.58 is the stability number: each step, a disturbance shrinks to about 58% of what it was. Under 1 means the push dies out. And the step time matches the leg's natural pendulum swing. That's the resonance."</p></div></div>
+
+<div class="step"><div class="t">1:30<small>Break it</small></div><div>
+<p class="do">Drag <b>Ramp angle</b> up in steps from 3° toward 6–7° and watch the HUD and |λ| change until the gait fails and the robot falls. Then press <b>Reset</b> and set the ramp back to 3°.</p>
+<p class="say">"Too steep and it gains energy faster than each footfall can shed it. No fake animation: it really tips over, as one body, and stays down. No clipping through the ramp either."</p>
+<p class="if">If it doesn't fall, press <b>Push</b> at the steep angle. If it falls too soon, that's still the point.</p></div></div>
+
+<div class="step"><div class="t">2:00<small>Stability map</small></div><div>
+<p class="do">In the right panel, open <b>Map</b> → <b>Look at map</b>. Then toggle <b>|λ|₁ (1-step)</b> and <b>|λ|₂ (2-step)</b>.</p>
+<p class="say">"This is every design at once: CG position across, slope along, stability as height. Green valleys walk; pink ridges fall. Students can see the safe design space instead of guessing at it. The 2-step view catches gaits that only repeat every two steps."</p>
+<p class="if">On a slow laptop the map can take a second to draw. Keep talking.</p></div></div>
+
+<div class="step"><div class="t">2:40<small>Ghost what-if</small></div><div>
+<p class="do">Open <b>What-if</b>. Move <b>What-if slope</b> to about 5.5°, then press <b>Replay from this state</b>. A translucent ghost walks beside the real one.</p>
+<p class="say">"Same moment, one change. The ghost is the 'what if I'd built it differently' answer, side by side, before anyone prints a part."</p>
+<p class="if">If the status says the walker isn't mid-step, press <b>Reset</b>, wait two steps, then replay.</p></div></div>
+
+<div class="step"><div class="t">3:10<small>Lab Guide</small></div><div>
+<p class="do">Open <b>Guide</b>. Read its question aloud and tap <b>Another question</b> once.</p>
+<p class="say">"This tutor is built into the page. It's rule-based, not a cloud AI. It reads the live physics and asks students questions instead of handing them answers. No data leaves the device."</p></div></div>
+
+<div class="step"><div class="t">3:30<small>Design challenge</small></div><div>
+<p class="do">Open <b>Design</b>. Nudge <b>CG forward</b>, then press <b>Challenge: longest walk on 3°</b>. The score drops into the local leaderboard.</p>
+<p class="say">"Now it's a game: longest walk, lowest energy per step. The scores are simulated today. Our roadmap is to verify them on printed robots across schools."</p></div></div>
+
+<div class="step"><div class="t">4:00<small>Resonance</small></div><div>
+<p class="do">Top tab <b>Resonance</b>. Tap <b>Nudge</b>, then <b>Leg swing</b> → <b>Wing stroke</b> → <b>Knee lock</b>.</p>
+<p class="say">"One spring and one mass. The same equation is a leg swinging, a wing beating and a knee locking. That one thread carries the curriculum from walking to flapping flight to passive exoskeletons."</p></div></div>
+
+<div class="step"><div class="t">4:30<small>Real + AR</small></div><div>
+<p class="do">Hold up the printed ResonantRunner if you have one. On iPhone, go to the app home → <b>View in your space (AR)</b>. Or open <b>Lessons</b> to show the six-lesson path. Mention <b>Share (beta)</b>: two devices can sync the same walker setup.</p>
+<p class="say">"Students print this from our Cults3D files, predict its step rate in the lab, then film it and test the prediction. That loop from sim to print to test is the product."</p></div></div>
+
+<div class="step"><div class="t">5:00<small>Close</small></div><div>
+<p class="say">"The simulator is a teaching model. Hardware data is the next step, and that's what we're here to fund. Science by Johnny Godowski, Robot Science; built by David Patchanian."</p>
+<p class="do">Hand over the <a href="one-pager.html">one-pager</a> and the <a href="qr-card.html">QR card</a>.</p></div></div>
+
+<h2>Likely questions, with straight answers</h2>
+<h3 class="kicker" style="margin-top:14px">Investors</h3>
+<details><summary>Who pays, and how do you make money?</summary><p>Today: print files on Cults3D (US$ 20 each). Course or edition licensing and pilot kits are under consideration: <span class="ph">PLACEHOLDER: David to state the model and prices</span>. Don't quote revenue.</p></details>
+<details><summary>How big is the market?</summary><p><span class="ph">PLACEHOLDER: Johnny/David, only with a cited source URL.</span> Without one, say: "We'll send sourced figures after the meeting."</p></details>
+<details><summary>Do you have users or traction?</summary><p>Be exact. There's a live prototype (v0.8.1), three editions and a proposed UWF pilot. Michigan and Florida are proposed companion modules with no endorsement. <span class="ph">PLACEHOLDER: any real pilot or usage facts</span></p></details>
+<details><summary>What stops someone copying it?</summary><p>The combination: Johnny's resonance science, a documented robot lineage, matched printable hardware, and the lesson path. The hardware data and the pooled gait dataset on the roadmap will be harder still to copy.</p></details>
+<details><summary>Why is it free in a browser?</summary><p>It removes friction for students and professors: no install, no accounts. The paid tie-ins are the physical models and future course editions.</p></details>
+<details><summary>What would the money buy?</summary><p>The hardware-dependent roadmap: a digital twin from phone video, physics overlays on the real robot, hardware-verified challenges, a pooled gait dataset, and design-to-print. <span class="ph">PLACEHOLDER: amounts and dates</span></p></details>
+<details><summary>Is the tutor an AI chatbot? What about student data?</summary><p>No. The Lab Guide is rule-based and runs in the page. There are no accounts. Shared lab (beta) syncs only walker settings, using a public peer broker or a copied link.</p></details>
+<h3 class="kicker" style="margin-top:14px">Professors</h3>
+<details><summary>What model is the simulator, exactly?</summary><p>A planar compass-gait teaching model: straight legs, point masses, inelastic heel strike, solved in real time, with the ResonantRunner's layout (CG forward of the hip, metacenter above both). The stance foot is a pin. Roll is described, not simulated. It isn't a full model of the printed machine.</p></details>
+<details><summary>How is |λ| computed?</summary><p>From the step-to-step (Poincaré) map of the limit cycle: |λ|₁ for the one-step map and |λ|₂ for the two-step map, because a coupled-mode gait can repeat only every two contacts. The 3D map recomputes over a CG × slope grid with the same solver.</p></details>
+<details><summary>What do you mean by "metacenter"?</summary><p>Following the Xobotix Compendium Vol. 4: the point above the CG where ground-reaction-force lines converge. The resultant load through it gives a restoring pitch moment. In the lab it's a documented design idea applied as a teaching simplification.</p></details>
+<details><summary>Has it been validated against hardware?</summary><p>Not yet. Hardware data is still to come. Lesson 6 has students film a printed ResonantRunner and compare its step timing with the model. That comparison is the first validation step.</p></details>
+<details><summary>Can it fit my course?</summary><p>Each lesson has a plain layer and a graduate layer. Editions exist for the UWF EEE 6734 pilot and as proposed companion modules for UM EECS/ROB 464 and UF EML 6281. Content can be re-framed for another course.</p></details>
+<details><summary>Are flight and exoskeleton lessons ready?</summary><p>No. Bridges exist in Lessons 4 and 6, and the Resonance tab shows the analogies. The full lessons aren't written. The analogies aren't flight tests or clinical results.</p></details>
+<footer>Science by Johnny Godowski - Robot Science · Built by David Patchanian · Chance Robotics × Mirai Productions LLC</footer>
+</div></body></html>
