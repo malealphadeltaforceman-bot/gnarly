@@ -119,6 +119,14 @@
       <div class="device-other">
         <p class="small">AR Quick Look needs an iPhone or iPad (Safari). On Android or a computer, use the 3D viewer below; ARCore phones get an AR button inside it.</p>
       </div>
+      <div id="inapp-hint" class="small" role="note" hidden style="border-left:3px solid #ffc94d;padding:6px 10px;margin:10px 0">You appear to be in an app’s built-in browser, where AR can be blocked. Tap the ⋯ or share menu and choose “Open in Safari” or “Open in Chrome” for the best result.</div>
+      <table class="small" aria-label="What works on each device" style="border-collapse:collapse;margin:10px 0">
+        <caption style="text-align:left"><b>What works on your device</b></caption>
+        <tr><th align="left">Device</th><th align="left">AR view</th><th align="left">Also available</th></tr>
+        <tr><td>iPhone / iPad (Safari)</td><td>Apple AR Quick Look (no install)</td><td>3D viewer, Walker Lab</td></tr>
+        <tr><td>Android (ARCore phones, Chrome)</td><td>Live AR from the 3D viewer button</td><td>3D viewer, Walker Lab</td></tr>
+        <tr><td>Computer</td><td>No AR; interactive 3D model</td><td>Walker Lab physics, lessons</td></tr>
+      </table>
       <a class="btn alt" href="lab.html">Open the Walker Lab (live physics)</a>
       <div class="alts device-ios">
         <a class="alt-ar" rel="ar" href="gnarly_walker_xform.usdz"><img src="hero.png" alt="Walker preview">Backup B: 12-in posed model</a>
@@ -217,6 +225,8 @@
   const qlSupported = a.relList && a.relList.supports && a.relList.supports('ar');
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!(qlSupported || isIOS)) document.body.classList.add('not-ios');
+  // In-app browser hint (TikTok / Instagram / Facebook etc. often block AR)
+  if (/FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|Twitter|LinkedInApp|MicroMessenger|; wv\)/i.test(navigator.userAgent)) { const h = document.getElementById('inapp-hint'); if (h) h.hidden = false; }
   // load model-viewer only when the 3D section is near, to keep first paint fast
   const mv = document.querySelector('model-viewer');
   const load = () => { const s = document.createElement('script'); s.type = 'module'; s.src = 'model-viewer.min.js'; document.head.appendChild(s); };
