@@ -795,7 +795,7 @@ function mountResonance(api) {
     free: 'A free spring–mass–damper. Tune k and m and watch ω₀ and the energy decay. This is the same idea as elastic storage in the lessons: put energy in at the right frequency, not by fighting the spring.',
     leg: 'Teaching map: treat the swing leg as this oscillator. The lab’s pendulum ½-period is 2π√(b/g)/2. Here you can match ω₀ to a chosen swing and see the energy in the “tendon.” Not a fitted model of the printed walker.',
     wing: 'Teaching map to the Avian Wing Emulator bridge (Lesson 4): the same (k, m, c) as a flapping oscillator. Archive notes propose a nonlinear elastic elbow; this panel stays linear on purpose. Not a flight test and not a claim about lift.',
-    knee: 'Teaching map to the passive knee-lock bridge (Lesson 6): high k is “stance lock,” low k is “swing free.” A quasi-passive exo idea, not a measured result for the Chance Robotics knee-lock part and not a clinical claim.',
+    knee: 'Teaching map to the passive knee-lock bridge (Lesson 6): high k is “stance lock,” low k is “swing free.” A quasi-passive exo idea, not a measured result for Johnny Godowski's knee-lock part and not a clinical claim.',
   };
 
   const canvas = () => $('res-canvas');

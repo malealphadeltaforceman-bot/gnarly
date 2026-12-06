@@ -319,7 +319,7 @@ initAR();
 loadLessons().then(() => { if (location.hash === '#lessons') showView('lessons'); });
 if (location.hash === '#throttle') showView('throttle');
 if (location.hash === '#about' || location.hash === '#family-tree') showView('about');
-window.__chance = {
+window.__gnarly = {
   THREE, scene, camera, ui, restart, bodyGeom, snapCamera() { snapNext = true; },
   get walker() { return walker; }, get params() { return params; }, get gait() { return gait; }, get runner() { return runner; }, get ground() { return ground; },
   // test hook: set ramp (deg), leg (cm), mass ratio and restart
